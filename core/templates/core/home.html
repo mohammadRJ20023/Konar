@@ -227,61 +227,31 @@
               <span class="eyebrow">تحلیل و نگاه کارشناسی</span>
               <h2 class="section-title">تازه از وبلاگ کنار</h2>
             </div>
-            <a class="btn btn-ghost" href="blog.html">مشاهده وبلاگ ←</a>
+            <a class="btn btn-ghost" href="{% url 'blog:list' %}">مشاهده وبلاگ ←</a>
           </div>
+          
           <div class="grid-3">
+            {% for article in articles %}
             <article class="post-card">
-              <a href="blog-detail.html">
-                <img alt="" src="{% static 'images/blog-cover-01.svg' %}" />
+              <a href="{% url 'blog:detail' article.slug %}">
+                <img alt="" src="{{ article.image.url }}" />
               </a>
               <div class="content">
-                <span class="badge badge-wine">تحلیل آلبوم</span>
+                <span class="badge badge-wine">{{ article.category.title }}</span>
                 <a href="blog-detail.html">
-                  <h3>موج هزارم: وقتی الکترونیک با سنت گفت‌وگو می‌کند</h3>
+                  <h3>{{ article.title }}</h3>
                 </a>
                 <div class="post-meta">
-                  <img alt="" src="{% static 'images/avatar-01.svg' %}" />
-                  <span>محمد رستمی</span>
+                  <img alt="" src="{{ article.author.profile.avatar.url }}" />
+                  <span>{{ article.author.username }}</span>
                   ·
-                  <span>۶ شهریور</span>
+                  <span>{{ article.created_at|date:"Y, m , d"  }}</span>
                 </div>
               </div>
             </article>
-            <article class="post-card">
-              <a href="blog-detail.html">
-                <img alt="" src="{% static 'images/blog-cover-02.svg' %}" />
-              </a>
-              <div class="content">
-                <span class="badge badge-gold">مصاحبه</span>
-                <a href="blog-detail.html">
-                  <h3>نیلوفر راد: صدایی از دل سکوت</h3>
-                </a>
-                <div class="post-meta">
-                  <img alt="" src="{% static 'images/avatar-02.svg' %}" />
-                  <span>سارا احمدی</span>
-                  ·
-                  <span>۲ شهریور</span>
-                </div>
-              </div>
-            </article>
-            <article class="post-card">
-              <a href="blog-detail.html">
-                <img alt="" src="{% static 'images/blog-cover-03.svg' %}" />
-              </a>
-              <div class="content">
-                <span class="badge badge-wine">نظریه موسیقی</span>
-                <a href="blog-detail.html">
-                  <h3>گام‌ها چگونه احساس می‌سازند؟</h3>
-                </a>
-                <div class="post-meta">
-                  <img alt="" src="{% static 'images/avatar-03.svg' %}" />
-                  <span>رضا کمالی</span>
-                  ·
-                  <span>۲۸ مرداد</span>
-                </div>
-              </div>
-            </article>
+            {% endfor %}
           </div>
+        
         </div>
       </section>
     </main>
