@@ -42,6 +42,26 @@ def Track_Detail_View(request, slug):
     return render(request, "music/track_detail.html", {"track":track, 'comments':comments, 'form':form})
 
 
+
+
+def Artist_List_View(request):
+    
+    artists = Artist.objects.prefetch_related(
+        "tracks",
+        "albums",
+        "tracks__genre"
+    )
+
+    context = {
+        "artists": artists,
+        "total_albums": Album.objects.count(),
+        "total_tracks": Track.objects.count(),
+    }
+
+    return render(request, "music/artists_list.html", context)
+
+
+
 def Artist_Detail_View(request, slug):
     
     artist = get_object_or_404(Artist.objects.prefetch_related("tracks", "albums"), slug=slug)
@@ -76,6 +96,8 @@ class Track_List_View(ListView):
         context = super().get_context_data(**kwargs)
         context["app_stats"]= AppStat.objects.first()
         return context
+    
+    
 class Album_List_View(ListView):
     model = Album
     template_name = "music/album_list"
