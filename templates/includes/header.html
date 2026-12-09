@@ -10,12 +10,13 @@
           <a class="is-active" href="{% url 'core:home' %}">خانه</a>
           <a href="{% url 'music:list' %}">آهنگ‌ها</a>
           <a href="{% url 'music:artist_list' %}">هنرمندان</a>
-          <a href="{% url 'analytics:pannel' %}">کاوش</a>
           <a href="{% url 'blog:list' %}">وبلاگ</a>
-          {% if request.user.is_staff %}
-          <a href="{% url 'analytics:pannel' %}">پنل کاربری</a>
-          {% else %} 
-          <a href="{% url 'core:home' %}">پنل کاربری</a>
+          {% if  request.user.is_authenticated %}
+            {% if request.user.is_staff %}
+            <a href="{% url 'analytics:pannel' %}">پنل کاربری</a>
+            {% else %} 
+            <a href="{% url 'core:home' %}">پنل کاربری</a>
+            {% endif %}
           {% endif %}
         </nav>
         <div class="header-actions">
@@ -33,7 +34,9 @@
             </svg>
             <input placeholder="جستجوی آهنگ، آلبوم یا هنرمند..." type="text" />
           </div>
+          {% if not request.user.is_authenticated %}
           <a class="btn btn-outline btn-sm" href="{% url 'accounts:login' %}">ورود</a>
+          {% endif %}
           <button
             aria-expanded="false"
             aria-label="باز کردن منو"
@@ -52,16 +55,6 @@
             </svg>
           </button>
         </div>
-      </div>
-      <div class="mobile-nav-panel">
-        <a href="{% url 'core:home' %}">خانه</a>
-        <a href="{% url 'music:list' %}">آهنگ‌ها</a>
-        <a href="artist.html">هنرمندان</a>
-        <a href="index.html#explore">کاوش</a>
-        <a href="blog.html">وبلاگ</a>
-        
-        
-        <a href="login.html">ورود / ثبت‌نام</a>
       </div>
     </header>
     
