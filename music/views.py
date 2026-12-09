@@ -89,8 +89,29 @@ class Artist_Track_List_View(ListView):
             context = super().get_context_data(**kwargs)
             context["app_stats"]= AppStat.objects.first()
             return context
+        
+ #-----------Artist_Album_List_View-----------#  
+class Artist_Album_List_View(ListView):
     
- #-----------Artist_Detail_View-----------#
+    model = Album
+    template_name = "music/album_list.html"
+    context_object_name = "albums"
+    paginate_by = 15 
+    
+    def get_queryset(self):
+        
+        self.artist = get_object_or_404(Artist, slug = self.kwargs['slug'])
+        return Album.objects.filter(artist=self.artist)
+    
+    def get_context_data(self, **kwargs):
+                context = super().get_context_data(**kwargs)
+                context["app_stats"]= AppStat.objects.first()
+                return context
+    
+    
+    
+        
+#-----------Artist_Detail_View-----------#
  
  
 def Artist_Detail_View(request, slug):
@@ -131,7 +152,7 @@ class Track_List_View(ListView):
     
 class Album_List_View(ListView):
     model = Album
-    template_name = "music/album_list"
+    template_name = "music/album_list.html"
     paginate_by = 15
     queryset = Album.objects.all()
     context_object_name = "albums"
