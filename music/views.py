@@ -44,21 +44,31 @@ def Track_Detail_View(request, slug):
 
 
 
-def Artist_List_View(request):
-    
-    artists = Artist.objects.prefetch_related(
+
+class Artist_List_View(ListView):
+
+    model = Artist
+
+    template_name = "music/artists_list.html"
+
+    context_object_name = "artists"
+
+    paginate_by = 12
+
+    queryset = Artist.objects.prefetch_related(
         "tracks",
         "albums",
         "tracks__genre"
     )
 
-    context = {
-        "artists": artists,
-        "total_albums": Album.objects.count(),
-        "total_tracks": Track.objects.count(),
-    }
+    def get_context_data(self, **kwargs):
 
-    return render(request, "music/artists_list.html", context)
+        context = super().get_context_data(**kwargs)
+
+        context["total_albums"] = Album.objects.count()
+        context["total_tracks"] = Track.objects.count()
+
+        return context
 
 
 

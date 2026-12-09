@@ -91,7 +91,7 @@
                                 {% with first_track=artist.tracks.all.0 %}
                                     <p>
                                         {% if first_track %}
-                                            {% for g in first_track.genre.all.0 %}
+                                            {% for g in first_track.genre.all%}
                                                 {{ g.name }}{% if not forloop.last %}، {% endif %}
                                             {% empty %}
                                                 ژانر ثبت نشده
@@ -128,7 +128,18 @@
                     {% endfor %}
 
                 </div>
-
+                <nav class="pagination" aria-label="صفحه‌های آهنگ‌ها">
+     
+                    {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}"><</a>
+                    {% endif %}
+                    {% for numb in page_obj.paginator.page_range %}
+                    <a href="?page={{ numb }}" class="{% if page_obj.number == numb %}active{% endif %}">{{  numb }}</a>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">></a>
+                    {% endif %}
+                </nav>
             </div>
         </section>
 
