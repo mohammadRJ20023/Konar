@@ -69,9 +69,30 @@ class Artist_List_View(ListView):
         context["total_tracks"] = Track.objects.count()
 
         return context
-
-
-
+    
+ #-----------Artist_Track_List_View-----------#
+ 
+class Artist_Track_List_View(ListView):
+    
+    model = Track
+    template_name = "music/track_list.html"
+    context_object_name ="tracks"
+    paginate_by = 15
+    
+    def get_queryset(self):
+        
+        self.artist = get_object_or_404(Artist, slug = self.kwargs['slug'])
+        
+        return Track.objects.filter(artist=self.artist)
+    
+    def get_context_data(self, **kwargs):
+            context = super().get_context_data(**kwargs)
+            context["app_stats"]= AppStat.objects.first()
+            return context
+    
+ #-----------Artist_Detail_View-----------#
+ 
+ 
 def Artist_Detail_View(request, slug):
     
     artist = get_object_or_404(Artist.objects.prefetch_related("tracks", "albums"), slug=slug)

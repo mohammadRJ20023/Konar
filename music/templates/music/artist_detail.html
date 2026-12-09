@@ -28,7 +28,7 @@
               </div>
             </div>
             <div class="artist-cta-row">
-              <a class="btn btn-primary" href="songs.html">
+              <a class="btn btn-primary" href="{% url 'music:artist_tracks' artist.slug %}">
                 <svg
                   fill="none"
                   stroke="currentColor"
@@ -40,7 +40,7 @@
                 </svg>
                 همه آهنگ‌ها
               </a>
-              <a class="btn btn-outline" href="#artist-albums">
+              <a class="btn btn-outline" href=>
                 <svg
                   fill="none"
                   stroke="currentColor"
@@ -119,7 +119,7 @@
               <span class="eyebrow">کارنامه هنری</span>
               <h2 class="section-title">آلبوم‌های {{ artist.name }} </h2>
             </div>
-            <a class="btn btn-outline btn-sm" href="songs.html">
+            <a class="btn btn-outline btn-sm" href="{% url 'music:artist_tracks' artist.slug %}">
               مشاهده تک‌آهنگ‌ها 
             </a>
           </div>
