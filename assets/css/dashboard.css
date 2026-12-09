@@ -492,3 +492,19 @@
     padding: 16px;
   }
 }
+/* لینک فعال منوی اصلی */
+.main-nav a.active {
+    color: var(--gold);
+    position: relative;
+}
+
+.main-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+}

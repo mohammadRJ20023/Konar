@@ -7,10 +7,10 @@
           <span class="sub">KONAR</span>
         </a>
         <nav class="main-nav">
-          <a class="is-active" href="{% url 'core:home' %}">خانه</a>
-          <a href="{% url 'music:list' %}">آهنگ‌ها</a>
-          <a href="{% url 'music:artist_list' %}">هنرمندان</a>
-          <a href="{% url 'blog:list' %}">وبلاگ</a>
+          <a class="{% if request.resolver_match.url_name == 'home' %} active {% endif %}" href="{% url 'core:home' %}">خانه</a>
+          <a class="{% if request.resolver_match.namespace == 'music' and request.resolver_match.url_name == 'list'%} active {% endif %}" href="{% url 'music:list' %}">آهنگ‌ها</a>
+          <a class="{% if request.resolver_match.url_name == 'artist_list' %} active {% endif %}" href="{% url 'music:artist_list' %}">هنرمندان</a>
+          <a class="{% if request.resolver_match.namespace == 'blog' %} active {% endif %}" href="{% url 'blog:list' %}">وبلاگ</a>
           {% if  request.user.is_authenticated %}
             {% if request.user.is_staff %}
             <a href="{% url 'analytics:pannel' %}">پنل کاربری</a>
