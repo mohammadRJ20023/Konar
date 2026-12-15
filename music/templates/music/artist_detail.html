@@ -99,7 +99,7 @@
               <span class="eyebrow">آلبوم‌ها</span>
               <div class="album-mini">
                 {% for album in albums %}
-                <img alt="" src="{{ album.cover.url }}" />
+                <img alt="" src="{{ album.cover.url }}" >
                 
                 <div>
                   <a  href="{% url 'music:album_detail' album.slug %}" ><strong>{{ album.title }}</strong></a>
@@ -126,7 +126,7 @@
           <div class="grid-2 album-grid">
             {% for album in albums|slice:"0:2" %}
             <div class="track-card">
-              <a class="track-card-cover" href="detail.html">
+              <a class="track-card-cover" href="{% url 'music:album_detail' album.slug %}">
                 <img alt="{{ album.name }}" src="{{ album.cover.url  }}" />
                 <div class="play-overlay">
                   <span class="play-btn-circle">
