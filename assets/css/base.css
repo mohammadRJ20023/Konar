@@ -176,3 +176,10 @@ textarea:focus-visible,
     background: var(--gold);
     border-radius: 2px;
 }
+.icon-btn.liked {
+    color: #e63946;
+}
+
+.icon-btn.liked svg {
+    fill: currentColor;
+}

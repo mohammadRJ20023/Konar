@@ -39,7 +39,7 @@ class Like(models.Model):
     
     def __str__(self):
         return f"{self.content_type.name}-{self.user.username}"
-    class meta:
+    class Meta:
         constraints = [
             models.UniqueConstraint(
                 fields=["user", "content_type", "object_id"],

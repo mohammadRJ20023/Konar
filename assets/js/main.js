@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCommentReplies();
   initDashboard();
   initPagination();
+  initLikes();
 });
 
 /* ---------- منوی موبایل ---------- */
@@ -215,6 +216,81 @@ function initPagination() {
     };
     wrapper._renderPagination = render;
     render();
+  });
+}
+
+/* ---------- لایک (AJAX) ----------
+   هر دکمه‌ای با کلاس .like-btn و data-url کار می‌کند:
+   <button class="like-btn" data-url="{% url 'music:like' 'track' track.pk %}">
+     <i class="bi bi-heart"></i><span class="like-count"></span>
+   </button>
+   آدرس لاگین باید در قالب پایه، قبل از main.js تعریف شود:
+   <script>window.LOGIN_URL = "{% url 'accounts:login' %}";</script>
+------------------------------------------------------------------ */
+function getCookie(name) {
+  const match = document.cookie
+    .split('; ')
+    .find((row) => row.startsWith(name + '='));
+  return match ? decodeURIComponent(match.split('=')[1]) : null;
+}
+
+function renderLike(btn, data) {
+  btn.classList.toggle('liked', data.liked);
+  btn.setAttribute('aria-pressed', String(data.liked));
+
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = 'bi ' + (data.liked ? 'bi-heart-fill' : 'bi-heart');
+
+  const count = btn.querySelector('.like-count');
+  if (count) count.textContent = data.count.toLocaleString('fa-IR');
+}
+
+async function likeRequest(btn, method) {
+  try {
+    const res = await fetch(btn.dataset.url, {
+      method,
+      headers: {
+        'X-CSRFToken': getCookie('csrftoken') || '',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      credentials: 'same-origin',
+      redirect: 'manual',
+    });
+    // @login_required کاربر مهمان را ریدایرکت می‌کند
+    if (res.type === 'opaqueredirect' || res.status === 302) return 'login';
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    return null;
+  }
+}
+
+function initLikes() {
+  const buttons = document.querySelectorAll('.like-btn');
+  if (!buttons.length) return;
+
+  // ۱) هنگام لود صفحه: وضعیت پر/خالی بودن همه دکمه‌ها
+  buttons.forEach(async (btn) => {
+    const data = await likeRequest(btn, 'GET');
+    if (data && data !== 'login') renderLike(btn, data);
+  });
+
+  // ۲) هنگام کلیک: لایک/آنلایک بدون رفرش
+  document.addEventListener('click', async (event) => {
+    const btn = event.target.closest('.like-btn');
+    if (!btn || btn.dataset.busy === '1') return;
+    event.preventDefault();
+
+    btn.dataset.busy = '1';
+    const data = await likeRequest(btn, 'POST');
+    delete btn.dataset.busy;
+
+    if (data === 'login') {
+      const loginUrl = window.LOGIN_URL || '/accounts/login';
+      window.location.href = loginUrl + '?next=' + encodeURIComponent(window.location.pathname);
+      return;
+    }
+    if (data) renderLike(btn, data);
   });
 }
 

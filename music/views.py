@@ -1,10 +1,14 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Track, Artist, Album
+from core.models import Like
 from comments.models import Comment
+from blog.models import Article
 from core.models import AppStat
 from comments.forms import CommentForm
 from django.views.generic import ListView
 from django.contrib.contenttypes.models import ContentType
+from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 
 
 
@@ -15,6 +19,7 @@ def Track_Detail_View(request, slug):
     track.save(update_fields=["play_count"])
     
     track_type = ContentType.objects.get_for_model(Track)
+    
     
     
     if request.method == "POST":
@@ -39,7 +44,12 @@ def Track_Detail_View(request, slug):
         object_id = track.id
     ).order_by('-created_at')
     
-    return render(request, "music/track_detail.html", {"track":track, 'comments':comments, 'form':form})
+    return render(request, "music/track_detail.html", {
+        "track":track, 
+        'comments':comments, 
+        'form':form,
+        
+        })
 
 
 
@@ -161,4 +171,46 @@ class Album_List_View(ListView):
         context = super().get_context_data(**kwargs)
         context["app_stats"] = AppStat.objects.first()
         return context
-    
+ 
+ 
+
+@login_required
+def Like_View(request, model_name, pk):
+
+    models = {
+        'track': Track,
+        'article': Article,
+    }
+
+    model = models.get(model_name)
+    obj = get_object_or_404(model, pk=pk)
+    content_type = ContentType.objects.get_for_model(model)
+
+
+    if request.method == 'GET':
+        liked = Like.objects.filter(
+            content_type=content_type,
+            object_id=obj.id,
+            user=request.user
+        ).exists()
+
+
+    else:
+        try:
+            like = Like.objects.get(
+                content_type=content_type,
+                object_id=obj.id,
+                user=request.user
+            )
+            like.delete()
+            liked = False
+        except:
+            Like.objects.create(
+                content_type=content_type,
+                object_id=obj.id,
+                user=request.user
+            )
+            liked = True
+
+    count = Like.objects.filter(content_type=content_type, object_id=obj.id).count()
+    return JsonResponse({'liked': liked, 'count': count})  
