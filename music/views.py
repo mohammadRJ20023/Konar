@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Track, Artist, Album
+from .models import Track, Artist, Album, Genre
 from core.models import Like
 from comments.models import Comment
 from blog.models import Article
@@ -118,8 +118,20 @@ class Artist_Album_List_View(ListView):
                 context["app_stats"]= AppStat.objects.first()
                 return context
     
+#-----------Genre_Track_List_View-----------#  
+  
+class Genre_Track_List_View(ListView):
     
+    model = Track
+    template_name = "music/track_list.html"
+    context_object_name ="tracks"
+    paginate_by = 15
     
+    def get_queryset(self):
+        self.genre = get_object_or_404(Genre, slug=self.kwargs['slug'])
+        return Track.objects.filter(genre = self.genre)
+    
+        
         
 #-----------Artist_Detail_View-----------#
  

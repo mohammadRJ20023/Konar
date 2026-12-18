@@ -13,6 +13,7 @@ urlpatterns = [
     path("traks", views.Track_List_View.as_view(), name="list"),
     path("albums", views.Album_List_View.as_view(),name="album_list"),
     path("album/<slug:slug>", views.Album_detail_View, name ="album_detail"),
-    path('like/<str:model_name>/<int:pk>', views.Like_View, name='like')
+    path('like/<str:model_name>/<int:pk>', views.Like_View, name='like'),
+    path('genre/<str:slug>', views.Genre_Track_List_View.as_view(), name="genre_tracks")
     
 ]
