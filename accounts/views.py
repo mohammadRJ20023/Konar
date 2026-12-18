@@ -62,3 +62,7 @@ def RegisterView(request):
     form = LoginForm()
         
     return render(request, "accounts/login.html", {"register_form":register_form, "form":form, "active_tab":"signup"})
+
+
+def UserDashboard(request):
+    return render(request ,"accounts/user_dashboard.html", {})

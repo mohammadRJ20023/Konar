@@ -15,7 +15,7 @@
             {% if request.user.is_staff %}
             <a href="{% url 'analytics:pannel' %}">پنل کاربری</a>
             {% else %} 
-            <a href="{% url 'core:home' %}">پنل کاربری</a>
+            <a href="{% url 'accounts:user_dashboard' %}">پنل کاربری</a>
             {% endif %}
           {% endif %}
         </nav>
