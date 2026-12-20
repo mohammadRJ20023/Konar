@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.models import User
-from .forms import LoginForm, RegisterForm
+from .models import Profile
+from .forms import LoginForm, RegisterForm, UserDashboardForm, ProfileDashboardForm
 from datetime import timedelta
 
 
@@ -68,5 +69,45 @@ def RegisterView(request):
     return render(request, "accounts/login.html", {"register_form":register_form, "form":form, "active_tab":"signup"})
 
 
+
 def UserDashboard(request):
-    return render(request ,"accounts/user_dashboard.html", {})
+
+    user = request.user
+    profile, created = Profile.objects.get_or_create(
+    user=user,
+    defaults={
+        'bio': '',
+        'phone_number': ''
+    }
+)
+
+    if request.method == "POST":
+
+        user_form = UserDashboardForm(
+            data=request.POST,
+            instance=user
+        )
+
+        profile_form = ProfileDashboardForm(
+            data=request.POST,
+            files=request.FILES,
+            instance=profile
+        )
+
+        if user_form.is_valid() and profile_form.is_valid():
+            user_form.save()
+            profile_form.save()
+
+            return redirect('accounts:user_dashboard')
+
+    else:
+        user_form = UserDashboardForm(instance=user)
+        profile_form = ProfileDashboardForm(instance=profile)
+
+    context = {
+        'user': user,
+        'user_form': user_form,
+        'profile_form': profile_form,
+    }
+
+    return render(request, "accounts/user_dashboard.html", context)

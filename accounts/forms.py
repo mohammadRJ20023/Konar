@@ -2,6 +2,7 @@ import re
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
+from .models import Profile
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 
@@ -140,3 +141,41 @@ class RegisterForm(forms.Form):
             self.add_error("password1", ValidationError("رمز عبور و تکرار آن یکسان نیست", code="not_same_pass"))
 
         return cleaned_data
+    
+
+class UserDashboardForm(forms.ModelForm):
+    
+    class Meta:
+        model = User
+        fields = ('first_name', 'email',)
+        
+        widgets = {
+            'first_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'نام و نام خانوادگی'
+            }),
+
+            'email': forms.EmailInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'ایمیل'
+            }),
+        }
+
+class ProfileDashboardForm(forms.ModelForm):
+
+    class Meta:
+        model = Profile
+        fields = ('avatar', 'phone_number')
+
+        widgets = {
+            'avatar': forms.FileInput(attrs={
+                'accept': 'image/*',
+                'class': 'avatar-input',
+                'id': 'avatar-upload',
+            }),
+
+            'phone_number': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'شماره تلفن'
+            }),
+        }
