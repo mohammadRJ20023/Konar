@@ -1,0 +1,349 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}نتایج جست‌وجو | کنار{% endblock %}
+
+{% block content %}
+
+<main>
+
+    <!-- ========== Search Banner ========== -->
+
+    <section class="page-banner songs-banner">
+
+        <div class="container songs-banner-inner">
+
+            <div>
+                <span class="eyebrow">جست‌وجوی کتابخانه موسیقی</span>
+
+                <h1 class="page-title">نتایج جست‌وجو</h1>
+
+                <p class="page-desc">
+                    نتایج پیدا شده برای:
+                    <strong>{{ query }}</strong>
+                </p>
+            </div>
+
+            <div class="songs-banner-stats">
+
+                <div>
+                    <strong>{{ tracks.count }}</strong>
+                    <span>ترک</span>
+                </div>
+
+                <div>
+                    <strong>{{ albums.count }}</strong>
+                    <span>آلبوم</span>
+                </div>
+
+                <div>
+                    <strong>{{ genres.count }}</strong>
+                    <span>ژانر</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========== Search Results ========== -->
+
+    <section class="section">
+
+        <div class="container">
+
+            {% if query %}
+
+                <!-- ========== Tracks ========== -->
+
+                {% if tracks %}
+
+                    <div class="list-toolbar">
+
+                        <div>
+                            <h2 class="section-title">آهنگ‌های پیدا شده</h2>
+
+                            <span class="text-muted">
+                                {{ tracks.count }} ترک
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="track-list songs-list">
+
+                        {% for track in tracks %}
+
+                            <div
+                                class="track-row is-top"
+                                data-artist="{{ track.artist.name }}"
+                                data-cover="{{ track.cover.url }}"
+                                data-duration="{{ track.duration }}"
+                                data-genre="{{ track.genre.first }}"
+                                data-popularity="94"
+                                data-src="{{ track.audio_file.url }}"
+                                data-title="{{ track.title }}"
+                                data-track=""
+                            >
+
+                                <span class="idx rank-badge">
+                                    {{ forloop.counter }}
+                                </span>
+
+
+                                <a class="cover-sm"
+                                   href="{% url 'music:detail' track.slug %}">
+
+                                    <img
+                                        alt="{{ track.title }}"
+                                        src="{{ track.cover.url }}"
+                                    />
+
+                                </a>
+
+
+                                <div class="meta">
+
+                                    <h4>
+                                        <a href="{% url 'music:detail' track.slug %}">
+                                            {{ track.title }}
+                                        </a>
+                                    </h4>
+
+                                    <a class="artist-link"
+                                       href="{% url 'music:artist' track.artist.slug %}">
+
+                                        {{ track.artist.name }}
+
+                                    </a>
+
+                                </div>
+
+
+                                <div
+                                    class="waveform mini-wave"
+                                    data-bars="24"
+                                    data-progress="0"
+                                    data-seed="song1"
+                                    data-waveform=""
+                                    style="height: 26px"
+                                ></div>
+
+
+                                <button
+                                    aria-label="پخش {{ track.title }}"
+                                    class="icon-btn"
+                                    data-play-track=""
+                                    type="button"
+                                >
+
+                                    <svg fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+                                    </svg>
+
+                                </button>
+
+
+                                <span class="duration">
+                                    {{ track.display_duration }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ========== Albums ========== -->
+
+                {% if albums %}
+
+                    <div class="list-toolbar">
+
+                        <div>
+                            <h2 class="section-title">آلبوم‌های پیدا شده</h2>
+
+                            <span class="text-muted">
+                                {{ albums.count }} آلبوم
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-albums">
+
+                        {% for album in albums %}
+
+                            <div class="search-result-item">
+
+                                <a href="{% url 'music:album_detail' album.slug %}">
+                                    {{ album.title }}
+                                </a>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ========== Genres ========== -->
+
+                {% if genres %}
+
+                    <div class="list-toolbar">
+
+                        <div>
+                            <h2 class="section-title">ژانرهای پیدا شده</h2>
+
+                            <span class="text-muted">
+                                {{ genres.count }} ژانر
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-genres">
+
+                        {% for genre in genres %}
+
+                            <div class="search-result-item">
+
+                                <a href="{% url 'music:genre_tracks' genre.slug %}">
+                                    {{ genre.name }}
+                                </a>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ========== No Results ========== -->
+
+                {% if not total_results %}
+
+                    <div class="empty-state">
+
+                        <h2>نتیجه‌ای پیدا نشد!</h2>
+
+                        <p>
+                            متأسفانه هیچ آهنگ، آلبوم یا ژانری
+                            با عبارت "{{ query }}" پیدا نکردیم.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h2>عبارت جست‌وجو خالی است!</h2>
+
+                    <p>
+                        لطفاً عبارت موردنظر خود را وارد کنید.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ========== Global Player ========== -->
+
+<div class="global-player" data-global-player="" hidden="">
+
+    <img
+        alt=""
+        class="global-player-cover"
+        data-gp-cover=""
+        src="{% static 'images/cover-01.svg' %}"
+    />
+
+
+    <div class="global-player-meta">
+
+        <strong data-gp-title="">—</strong>
+
+        <span data-gp-artist="">—</span>
+
+    </div>
+
+
+    <button aria-label="قبلی"
+            class="icon-btn"
+            data-gp-prev=""
+            type="button">‹</button>
+
+
+    <button aria-label="پخش"
+            class="play-btn-circle"
+            data-gp-play=""
+            type="button">
+
+        <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+        </svg>
+
+    </button>
+
+
+    <button aria-label="بعدی"
+            class="icon-btn"
+            data-gp-next=""
+            type="button">›</button>
+
+
+    <div class="global-player-progress">
+
+        <input
+            aria-label="پیشرفت پخش"
+            data-gp-progress=""
+            max="100"
+            min="0"
+            type="range"
+            value="0"
+        />
+
+        <div>
+            <span data-gp-current="">۰:۰۰</span>
+            <span data-gp-duration="">۰:۰۰</span>
+        </div>
+
+    </div>
+
+
+    <button aria-label="بستن"
+            class="icon-btn"
+            data-gp-close=""
+            type="button">×</button>
+
+
+    <audio data-gp-audio="" preload="metadata"></audio>
+
+</div>
+
+{% endblock %}

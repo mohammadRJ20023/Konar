@@ -32,7 +32,16 @@
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
             </svg>
-            <input placeholder="جستجوی آهنگ، آلبوم یا هنرمند..." type="text" />
+            <form action="{% url 'core:search' %}" method="GET">
+
+              <input
+                  name="q"
+                  placeholder="جستجوی آهنگ، آلبوم یا هنرمند..."
+                  type="search"
+                  value="{{ request.GET.q|default:'' }}"
+              />
+
+          </form>
           </div>
           {% if not request.user.is_authenticated %}
           <a class="btn btn-outline btn-sm" href="{% url 'accounts:login' %}">ورود</a>

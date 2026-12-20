@@ -4,5 +4,6 @@ from .import views
 app_name = "core"
 
 urlpatterns=[
-    path("", views.HomeView, name="home")
+    path("", views.HomeView, name="home"),
+    path("search/", views.MusicSearchView.as_view(), name="search")
 ]
