@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.models import User
 from .forms import LoginForm, RegisterForm
 from datetime import timedelta
@@ -38,7 +38,11 @@ def LoginView(request):
     register_form = RegisterForm()
     return render(request, "accounts/login.html", {"form":form, "register_form":register_form, "active_tab":"signin"})
 
-
+def LogoutView(request):
+    logout(request)
+    return redirect("core:home")
+    
+    
 def RegisterView(request):
     
     
