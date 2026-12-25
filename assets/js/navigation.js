@@ -43,9 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
     search?.addEventListener('input', apply);
 
     // Remove data-demo when the Django views are connected
-    document.querySelectorAll('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
-        e.preventDefault();
-        window.showToast(f.dataset.demo);
-        f.reset();
-    }));
+    document.querySelectorAll('form[data-demo]:not(#comment-form)').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    window.showToast(f.dataset.demo);
+    f.reset();
+}));
 });

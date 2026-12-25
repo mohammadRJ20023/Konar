@@ -70,3 +70,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-stop-propagation]').forEach(el =>
         el.addEventListener('click', e => e.stopPropagation()));
 });
+document.addEventListener('click', (e) => {
+    const replyBtn = e.target.closest('.comment-reply-btn');
+    const parentInput = document.getElementById('comment-parent');
+    const banner = document.getElementById('reply-banner');
+    const targetName = document.getElementById('reply-target-name');
+    const textarea = document.querySelector('#comment-form textarea');
+
+    if (replyBtn && parentInput) {
+        parentInput.value = replyBtn.dataset.commentId || '';
+        if (targetName) targetName.textContent = replyBtn.dataset.commentAuthor || '';
+        banner?.classList.remove('hidden');
+        banner?.classList.add('flex');
+        textarea?.focus();
+        textarea?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    if (e.target.closest('#cancel-reply-btn') && parentInput) {
+        parentInput.value = '';
+        banner?.classList.add('hidden');
+        banner?.classList.remove('flex');
+    }
+});

@@ -93,3 +93,119 @@
 .share-menu.hidden {
     display: none;
 }
+/* ==========================================================================
+   Comments & Nested Replies (RTL + Glass Theme)
+   ========================================================================== */
+[data-tab-panel="comments"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[data-tab-panel="comments"] .comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+[data-tab-panel="comments"] .comment {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: rgba(22, 17, 38, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+[data-tab-panel="comments"] .comment > img {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-tab-panel="comments"] .comment-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-tab-panel="comments"] .comment-content .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+[data-tab-panel="comments"] .comment-content .head h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FAFAFA;
+}
+
+[data-tab-panel="comments"] .comment-content .head span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+}
+
+[data-tab-panel="comments"] .comment-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    overflow-wrap: anywhere;
+}
+
+[data-tab-panel="comments"] .comment-replies {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 36px;
+    padding-right: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-tab-panel="comments"] .comment-reply-btn {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-violet, #7C5CFF);
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Comment Form & Textarea Fix */
+#comment-form .field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#comment-form textarea,
+#comment-form .field textarea {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 120px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background-color: var(--surface-1, #141022) !important;
+    color: #FAFAFA !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    resize: vertical;
+}
+
+#comment-form textarea:focus,
+#comment-form .field textarea:focus {
+    outline: none;
+    border-color: var(--accent-violet, #7C5CFF) !important;
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+}
