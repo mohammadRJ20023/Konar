@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %} >کنار — پلتفرم پخش و کشف موسیقی {% endblock %}
+{% block title %} خانه | کنار — KONAR MUSIC {% endblock %}
 
 {% block content %}
 
@@ -163,7 +163,7 @@
             {% for album in albums|slice:":4" %}
             <a href="{% url 'music:album_detail' album.slug %}" class="track-card block rounded-3xl p-4">
                 <img src="{{ album.cover.url }}" alt="" class="w-full aspect-square rounded-2xl mb-3">
-                <h3 class="font-bold text-white">{{ album.name }}</h3><p class="text-xs text-zinc-400">{{ album.artist.name }}</p>
+                <h3 class="font-bold text-white">{{ album.title }}</h3><p class="text-xs text-zinc-400">{{ album.artist.name }}</p>
                 </a>
 
             
@@ -186,58 +186,6 @@
     {% endfor %}
     </div>
 </section>
-<!-- Queue Drawer -->
-    <aside id="queueDrawer" class="queue-drawer fixed top-24 left-4 bottom-28 w-80 max-w-[90vw] z-[90] glass-panel rounded-3xl p-5 flex flex-col">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.08]">
-            <h3 class="font-bold text-sm text-white">صف پخش</h3>
-            <button id="closeQueueBtn" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
-        </div>
-        <div class="space-y-3 overflow-y-auto flex-1 text-xs">
-            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="طنین شبانه" data-artist="آرش سپهری">
-                <img src="assets/images/cover-01.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">طنین شبانه</div><div class="text-zinc-400">آرش سپهری</div></div>
-                <span class="font-mono text-[10px] text-cyan">3:44</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="سکوت نئون" data-artist="نیلا راد">
-                <img src="assets/images/cover-02.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">سکوت نئون</div><div class="text-zinc-400">نیلا راد</div></div>
-                <span class="font-mono text-[10px] text-zinc-400">4:12</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="فرکانس خاکستری" data-artist="سروش کاویانی">
-                <img src="assets/images/cover-03.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">فرکانس خاکستری</div><div class="text-zinc-400">سروش کاویانی</div></div>
-                <span class="font-mono text-[10px] text-zinc-400">3:28</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Persistent Glass Player Dock -->
-    <div id="playerDock" class="fixed bottom-4 inset-x-4 z-[80] max-w-5xl mx-auto glass-dock rounded-2xl px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
-            <img src="assets/images/cover-01.svg" alt="" class="w-12 h-12 rounded-xl border border-white/10 object-cover">
-            <div class="min-w-0">
-                <div id="dockTitle" class="text-sm font-bold text-white truncate">طنین شبانه</div>
-                <div id="dockArtist" class="text-xs text-zinc-400 truncate">آرش سپهری</div>
-            </div>
-        </div>
-        <div class="flex-1 max-w-md flex flex-col items-center gap-1.5">
-            <div class="flex items-center gap-4">
-                <button id="dockPlayBtn" class="w-10 h-10 rounded-full bg-white text-obsidian flex items-center justify-center hover:scale-105 transition shadow-lg">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-            </div>
-            <div class="hidden sm:flex items-center gap-2.5 w-full">
-                <span id="dockCurTime" class="font-mono text-[10px] text-zinc-400">0:00</span>
-                <input id="dockProgress" type="range" min="0" max="100" value="0" class="studio-range flex-1">
-                <span class="font-mono text-[10px] text-zinc-400">3:44</span>
-            </div>
-        </div>
-        <div class="flex items-center gap-3">
-            <div class="hidden md:flex items-end gap-0.5 h-4">
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[10px] text-cyan px-2 py-0.5 rounded bg-cyan/10 border border-cyan/20">HD</span>
-            <button id="dockQueueBtn" class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-zinc-300 transition">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/></svg>
-            </button>
-        </div>
-    </div>
+<
 </main>
 {% endblock %}

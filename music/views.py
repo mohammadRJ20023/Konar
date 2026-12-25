@@ -166,10 +166,7 @@ class Track_List_View(ListView):
     queryset = Track.objects.all()
     context_object_name = "tracks"
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["app_stats"]= AppStat.objects.first()
-        return context
+    
     
     
 class Album_List_View(ListView):
