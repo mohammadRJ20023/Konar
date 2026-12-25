@@ -1,22 +1,27 @@
 {% load static %}
-<!doctype html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    {% include "includes/head_references.html" %}
+</head>
+<body class="selection:bg-violet selection:text-white">
+    <div class="film-grain"></div>
+    <div class="ambient-orb w-[520px] h-[520px] bg-violet/40 top-[-120px] right-[-100px]"></div>
+    <div class="ambient-orb w-[460px] h-[460px] bg-cyan/25 top-[340px] left-[-140px]"></div>
+    <div class="ambient-orb w-[400px] h-[400px] bg-amber/15 bottom-[120px] right-[10%]"></div>
 
-<html dir="rtl" lang="fa">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <title>{% block title %}  {% endblock %}</title>
-        {% include "includes/head_references.html" %}
-  </head>
-
-  <body>
-    <!-- ========== هدر ========== -->
-        {% include "includes/header.html" %}
+    {% include "includes/header.html" %}
     {% block content %}
 
     {% endblock %}
+    
+    
     {% include "includes/footer.html" %}
     {% include "includes/footer_references.html" %}
-  </body>
+
+</body>
 </html>

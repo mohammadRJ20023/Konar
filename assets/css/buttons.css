@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Global Button Design & Micro-Interaction Effects
+   ========================================================================== */
+button,
+.btn-fx,
+a.bg-violet,
+a[class*="bg-white/"][class*="rounded-xl"],
+a[class*="bg-white/"][class*="rounded-2xl"],
+nav[aria-label^="صفحه‌بندی"] a {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        filter 0.25s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus ring for keyboard accessibility */
+button:focus-visible,
+.btn-fx:focus-visible,
+nav[aria-label^="صفحه‌بندی"] a:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0B0816, 0 0 0 4px rgba(124, 92, 255, 0.65);
+}
+
+/* Primary Buttons (bg-violet / gradient CTAs) */
+button.bg-violet,
+a.bg-violet,
+button.btn-primary,
+a.btn-primary,
+#heroPlayBtn,
+#alPlay {
+    box-shadow:
+        0 8px 24px -6px rgba(124, 92, 255, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+button.bg-violet::after,
+a.bg-violet::after,
+button.btn-primary::after,
+a.btn-primary::after,
+#heroPlayBtn::after,
+#alPlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 100%
+    );
+    transform: skewX(-18deg);
+    pointer-events: none;
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+button.bg-violet:hover,
+a.bg-violet:hover,
+button.btn-primary:hover,
+a.btn-primary:hover,
+#heroPlayBtn:hover,
+#alPlay:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 34px -6px rgba(124, 92, 255, 0.68),
+        0 0 22px rgba(45, 226, 230, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    filter: brightness(1.08);
+}
+button.bg-violet:hover::after,
+a.bg-violet:hover::after,
+button.btn-primary:hover::after,
+a.btn-primary:hover::after,
+#heroPlayBtn:hover::after,
+#alPlay:hover::after {
+    left: 140%;
+}
+
+/* Secondary / Glass Buttons */
+button[class*="bg-white/"]:not([data-play-track].w-full):not([data-tab-target]):not(.no-fx),
+button[class*="border-white/"]:not([data-play-track].w-full):not([data-tab-target]):not(.no-fx),
+a[class*="bg-white/"][class*="rounded-xl"],
+a[class*="bg-white/"][class*="rounded-2xl"],
+.btn-glass {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+button[class*="bg-white/"]:not([data-play-track].w-full):not([data-tab-target]):not(.no-fx):hover,
+button[class*="border-white/"]:not([data-play-track].w-full):not([data-tab-target]):not(.no-fx):hover,
+a[class*="bg-white/"][class*="rounded-xl"]:hover,
+a[class*="bg-white/"][class*="rounded-2xl"]:hover,
+.btn-glass:hover {
+    transform: translateY(-2px);
+    border-color: rgba(124, 92, 255, 0.48) !important;
+    background-color: rgba(124, 92, 255, 0.14);
+    box-shadow:
+        0 10px 26px -10px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(124, 92, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Icon & Circular Buttons */
+#dockPlayBtn {
+    box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+#dockPlayBtn:hover {
+    transform: scale(1.09);
+    box-shadow: 0 0 24px rgba(124, 92, 255, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.playing #dockPlayBtn {
+    animation: playGlow 2.2s ease-in-out infinite;
+}
+@keyframes playGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.5), 0 8px 20px rgba(0, 0, 0, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(124, 92, 255, 0), 0 0 26px rgba(45, 226, 230, 0.45); }
+}
+
+#closeQueueBtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+#closeQueueBtn:hover {
+    background: rgba(255, 92, 138, 0.18);
+    border-color: rgba(255, 92, 138, 0.45);
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* Full-width track list rows: smooth highlight instead of vertical jump */
+button[data-play-track].w-full,
+button[data-play-track].flex-1 {
+    border-radius: 1rem;
+}
+button[data-play-track].w-full:hover {
+    transform: translateX(-4px);
+    background-color: rgba(124, 92, 255, 0.08);
+}
+button[data-play-track].w-full:active,
+button[data-play-track].flex-1:active {
+    transform: scale(0.99);
+}
+
+/* Filter Pills */
+[data-filter] {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+[data-filter]:hover {
+    transform: translateY(-1px);
+    border-color: rgba(124, 92, 255, 0.45);
+    color: #fff;
+}
+[data-filter].bg-white {
+    box-shadow: 0 6px 20px -4px rgba(255, 255, 255, 0.28);
+}
+
+/* Auth Tab Buttons */
+[data-tab-target] {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-tab-target]:hover:not(.bg-white) {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Pagination links */
+nav[aria-label^="صفحه‌بندی"] a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px -6px rgba(124, 92, 255, 0.45);
+}
+
+/* Universal tactile press feedback */
+button:active:not([data-play-track].w-full):not([data-play-track].flex-1),
+.btn-fx:active,
+a.bg-violet:active {
+    transform: scale(0.95) translateY(0) !important;
+}
+
+/* Click Ripple Effect */
+.btn-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    z-index: 10;
+}
+@keyframes rippleAnim {
+    to {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+
+/* Like / Heart Pop Animation */
+.btn-like.is-liked {
+    background: rgba(255, 92, 138, 0.16) !important;
+    border-color: rgba(255, 92, 138, 0.5) !important;
+    color: #FF7BA2 !important;
+    box-shadow: 0 8px 24px -8px rgba(255, 92, 138, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-like.is-liked svg {
+    fill: #FF5C8A;
+    stroke: #FF5C8A;
+    animation: heartPop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.38); }
+    75% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+/* Active toggle button (e.g., Save Album / Like Track) */
+[data-toggle-label].is-active,
+[data-toggle-label].bg-violet {
+    background: linear-gradient(135deg, #7C5CFF, #9F5CFF) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 26px -6px rgba(124, 92, 255, 0.62);
+}

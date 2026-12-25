@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from music.models import Track, Genre, Album
+from music.models import Track, Genre, Album, Artist
 from blog.models import Article 
 from django.views.generic import ListView
+from django.contrib.auth import get_user_model
 
 
 
@@ -9,12 +10,18 @@ from django.views.generic import ListView
 
 def HomeView(request):
     
-    music = Track.objects.order_by('-play_count')[:5]
+    music = Track.objects.order_by('-created_at')[:4]
     albums = Album.objects.order_by('-created_at')
     articles = Article.objects.order_by('-created_at')[:3]
     genre = Genre.objects.all()
+    stats = {
+        "tracks": Track.objects.count(),
+        "albums": Album.objects.count(),
+        "artists": Artist.objects.count(),
+        "users": get_user_model().objects.count(),
+    }
     
-    return render(request, "core/home.html", {"music":music, "genre":genre, "albums": albums, 'articles':articles})
+    return render(request, "core/home.html", {"music":music, "genre":genre, "albums": albums, 'articles':articles, 'stats':stats})
 
 
 class MusicSearchView(ListView):

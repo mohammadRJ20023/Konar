@@ -4,255 +4,240 @@
 {% block title %} >کنار — پلتفرم پخش و کشف موسیقی {% endblock %}
 
 {% block content %}
-    
-    <main>
-      <!-- ========== هیرو ========== -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">فصل تازه‌ی موسیقی فارسی</span>
-            <h1 class="hero-title">
-              صدایی برای هر
-              <br />
-              <span class="accent">سکوتِ</span>
-              تو
-            </h1>
-            <p class="hero-desc">
-              کنار مجموعه‌ای از تازه‌ترین ترک‌ها، آلبوم‌ها و تحلیل‌های موسیقی
-              است؛ جایی برای شنیدن بی‌وقفه، دانلود قانونی و همراهی با متن هر
-              آهنگ.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="detail.html">
-                <svg fill="currentColor" viewbox="0 0 24 24">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
-                </svg>
-                شنیدن تازه‌ترین ترک
-              </a>
-              <a class="btn btn-outline" href="#explore">کاوش در ژانرها</a>
-            </div>
-            <div class="hero-stats">
-              <div>
-                <span class="num" data-counter="48200">۰</span>
-                <span class="label">ترک منتشرشده</span>
-              </div>
-              <div>
-                <span class="num" data-counter="1360">۰</span>
-                <span class="label">هنرمند فعال</span>
-              </div>
-              <div>
-                <span class="num" data-counter="920">۰</span>
-                <span class="label">یادداشت تحلیلی</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-now-playing">
-              <span
-                class="badge badge-gold"
-                style="position: absolute; top: 22px; left: 22px"
-              >
-                اکنون در حال پخش
-              </span>
-              <img
-                alt="جلد آهنگ در حال پخش"
-                data-now-cover=""
-                src="{% static 'images/cover-01.svg' %}"
-              />
-              
-              <div class="meta">
-                <h4 data-now-title="" style="margin-top: 8px">بی‌قرار</h4>
-                <span
-                  class="text-muted"
-                  data-now-artist=""
-                  style="font-size: 13px"
-                >
-                  آرمان کیا · از آلبوم موج هزارم
-                </span>
-              </div>
-            </div>
-            <div
-              class="hero-waveform-big waveform is-live"
-              data-bars="64"
-              data-progress="38"
-              data-seed="hero-wave"
-              data-waveform=""
-            ></div>
-            <div class="player-time" style="margin-top: 14px">
-              <span data-now-current="">۰:۰۰</span>
-              <span data-now-duration="">۳:۵۰</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- ========== ژانرها ========== -->
-      <section class="section" id="explore">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">کاوش بر اساس حال‌وهوا</span>
-              <h2 class="section-title">ژانر مورد علاقه‌ات را انتخاب کن</h2>
-            </div>
-            <div class="wave-divider">
-              <span style="height: 40%"></span>
-              <span style="height: 70%"></span>
-              <span style="height: 100%"></span>
-              <span style="height: 55%"></span>
-              <span style="height: 80%"></span>
-            </div>
-          </div>
-          <div class="genre-grid">
-            {% for genre in genre %}
-            <a class="genre-chip" href="{% url 'music:genre_tracks' genre.slug %}">
-              <span>{{ genre.name }}</span>
-              <span class="count">{{ genre.tracks.count }}</span>
-            </a>
-          {% endfor %}
-          </div>
-        </div>
-      </section>
-      <!-- ========== ترک‌های پرطرفدار ========== -->
-      <section class="section" style="padding-top: 0">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">همین حالا داغ است</span>
-              <h2 class="section-title">ترک‌های پربازدید </h2>
-            </div>
-            <a class="btn btn-ghost" href="index.html">مشاهده همه ←</a>
-          </div>
-          <div class="track-list">
-            {% for track in music %}
-            <div
-              class="track-row"
-              data-artist="{{ track.artist.name }}"
-              data-cover="{{ track.cover.url }}"
-              data-duration="{{ track.duration }}"
-              data-src="{{ track.audio_file.url }}"
-              data-title="{{ track.title }}"
-              data-track=""
-            >
-              <span class="idx"></span>
-              <a class="cover-sm" href="{% url 'music:detail' track.slug %}">
-                <img alt="{{ track.title }}"  href="{% url 'music:detail' track.slug %}" src="{{ track.cover.url }}" />
-              </a>
-              <div class="meta">
-                <h4><a href="{% url 'music:detail' track.slug %}">{{track.title}}</a></h4>
-                <a class="artist-link" href="{% url 'music:artist' track.artist.slug %}">{{ track.artist.name}}</a>
-              </div>
-              <div
-                class="waveform mini-wave"
-                data-bars="28"
-                data-progress="0"
-                data-seed="track-{{ forloop.counter }}"
-                data-waveform=""
-                style="height: 26px"
-              ></div>
-              <button
-                aria-label="پخش {{ track.title }}"
-                class="icon-btn"
-                data-play-track=""
-              >
-                <svg fill="currentColor" viewbox="0 0 24 24">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
-                </svg>
-              </button>
-              <span class="duration">{{track.duration_display}}</span>
-            </div>
-            
-            {% endfor %}
-          </div>
-        </div>
-      </section>
-      <!-- ========== آلبوم‌های تازه ========== -->
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">تازه‌منتشرشده</span>
-              <h2 class="section-title">آلبوم‌های این هفته</h2>
-            </div>
-            <a class="btn btn-ghost" href="{% url 'music:album_list' %}">مشاهده همه ←</a>
-          </div>
-          <div class="grid-4">
-            {% for album in albums|slice:"a:4" %}
-            <div class="track-card">
-              <a class="track-card-cover" href="{% url 'music:album_detail' album.slug %}">
-                <img alt="{{ album.name }}" src="{{ album.cover.url }}" />
-                <div class="play-overlay">
-                  <span class="play-btn-circle">
-                    <svg fill="currentColor" viewbox="0 0 24 24">
-                      <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
-                    </svg>
-                  </span>
-                </div>
-              </a> 
-            </div>
-          {% endfor %}
-            
-           
-            
-          </div>
-        </div>
-      </section>
-      <!-- ========== خبرنامه ========== -->
-      <section class="section" style="padding-top: 0">
-        <div class="container">
-          <div class="newsletter-banner">
-            <div>
-              <span class="eyebrow">هر جمعه در ایمیل شما</span>
-              <h2
-                class="section-title"
-                style="font-size: 28px; margin-top: 10px"
-              >
-                تازه‌ترین ترک‌ها را از دست نده
-              </h2>
-              <p class="section-desc">
-                خلاصه‌ای از انتشارهای هفته و یادداشت‌های تحلیلی وبلاگ، مستقیم در
-                ایمیلت.
-              </p>
-            </div>
-            <form action="#" class="newsletter-form" method="post">
-              <input placeholder="ایمیل شما" required="" type="email" />
-              <button class="btn btn-primary" type="submit">عضویت</button>
-            </form>
-          </div>
-        </div>
-      </section>
-      <!-- ========== از وبلاگ ========== -->
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">تحلیل و نگاه کارشناسی</span>
-              <h2 class="section-title">تازه از وبلاگ کنار</h2>
-            </div>
-            <a class="btn btn-ghost" href="{% url 'blog:list' %}">مشاهده وبلاگ ←</a>
-          </div>
-          
-          <div class="grid-3">
-            {% for article in articles %}
-            <article class="post-card">
-              <a href="{% url 'blog:detail' article.slug %}">
-                <img alt="" src="{{ article.image.url }}" />
-              </a>
-              <div class="content">
-                <span class="badge badge-wine">{{ article.category.title }}</span>
-                <a href="blog-detail.html">
-                  <h3>{{ article.title }}</h3>
-                </a>
-                <div class="post-meta">
-                  <img alt="" src="{{ article.author.profile.avatar.url }}" />
-                  <span>{{ article.author.username }}</span>
-                  ·
-                  <span>{{ article.created_at|date:"Y, m , d"  }}</span>
-                </div>
-              </div>
-            </article>
-            {% endfor %}
-          </div>
+
+
+    <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
         
+<section class="min-h-[82vh] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-6">
+    <div class="lg:col-span-6 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-violet animate-pulse"></span>
+            <span>پخش و کشف موسیقی بدون مرز</span>
+            <span class="font-mono text-[10px] text-cyan px-1.5 py-0.5 rounded bg-cyan/10">HD</span>
         </div>
-      </section>
-    </main>
+        <h1 class="text-5xl sm:text-6xl xl:text-7xl font-black leading-[1.12] tracking-tight text-white">
+            موسیقی در <span class="block text-transparent bg-clip-text bg-gradient-to-l from-violet via-fuchsia-400 to-cyan text-gradient-flow mt-2">بُعد جدید</span>
+        </h1>
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+            کنار، پلتفرمی طراحی‌شده برای گوش‌های دقیق؛ ترکیبی از صدای بی‌افت <span class="font-mono text-zinc-200 text-sm">HD</span>، آرشیو انحصاری هنرمندان مستقل و فضایی مینیمال.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button id="heroPlayBtn" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-violet to-fuchsia-500 hover:brightness-110 text-white font-bold text-sm flex items-center gap-3 shadow-[0_12px_36px_rgba(124,92,255,0.42)] transition hover:-translate-y-0.5">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span>شروع شنیدن</span>
+            </button>
+            <a href="songs.html" class="px-7 py-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-zinc-100 font-medium text-sm transition">کاوش آلبوم‌ها</a>
+        </div>
+    </div>
+
+    <div class="lg:col-span-6 hero-stage flex items-center justify-center py-8">
+        <div id="hero3DObject" class="hero-3d-object relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] flex items-center justify-center">
+            <div class="sound-ring w-[300px] h-[300px] sm:w-[410px] sm:h-[410px]"></div>
+            <div class="sound-ring w-[300px] h-[300px] sm:w-[410px] sm:h-[410px]"></div>
+            <div class="sound-ring w-[300px] h-[300px] sm:w-[410px] sm:h-[410px]"></div>
+            <img src="{% static 'images/cover-04.svg' %}" alt="" class="hero-layer-far absolute w-[235px] h-[235px] sm:w-[300px] sm:h-[300px] rounded-3xl border border-white/10"><img src="{% static 'images/cover-02.svg' %}" alt="" class="hero-layer-mid absolute w-[235px] h-[235px] sm:w-[300px] sm:h-[300px] rounded-3xl border border-white/10">
+            <div id="heroVinyl" class="hero-layer-disc absolute left-[-28px] sm:left-[-54px] w-[240px] h-[240px] sm:w-[310px] sm:h-[310px] rounded-full vinyl-disc flex items-center justify-center spinning-slow">
+                <div class="absolute inset-0 rounded-full vinyl-sheen"></div>
+                <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-violet via-indigo-900 to-cyan p-[2px] flex items-center justify-center relative z-10">
+                    <div class="w-full h-full rounded-full bg-obsidian/90 flex flex-col items-center justify-center">
+                        <span class="font-mono text-[8px] text-cyan">SIDE A</span>
+                        <span class="text-[11px] font-bold text-white mt-0.5">طنین شبانه</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-layer-front relative z-20 w-[235px] h-[235px] sm:w-[300px] sm:h-[300px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.9)] border border-white/15 bg-charcoal">
+                <img src="{% static 'images/cover-01.svg' %}" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 sleeve-sheen pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-obsidian/95 via-obsidian/50 to-transparent">
+                    <span class="font-mono text-[9px] text-amber tracking-widest">FEATURED LP</span>
+                    <h3 class="text-xl font-black text-white">طنین شبانه</h3>
+                    <p class="text-xs text-zinc-400">آرش سپهری • ۱۴۰۵</p>
+                </div>
+            </div>
+            <div class="badge-float-1 absolute top-2 right-[-12px] sm:right-[-24px] z-30 glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan"></span><span class="font-mono text-[11px] font-bold text-white">در حال پخش</span></div>
+            <div class="badge-float-2 absolute bottom-4 right-[-10px] sm:right-[-18px] z-30 glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2"><span class="font-mono text-[11px] text-amber font-bold">کیفیت عالی</span><span class="w-px h-3 bg-white/15"></span><span class="font-mono text-[10px] text-zinc-300">HD</span></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Sample numbers: replace with Django context, e.g. data-count="{{ stats.tracks }}" -->
+<section class="py-12 reveal" aria-label="آمار کنار">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+            <span class="section-eyebrow text-cyan">KONAR AT A GLANCE</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1.5">کنار در یک نگاه</h2>
+        </div>
+        <p class="text-xs text-zinc-400">آرشیوی رو‌به‌رشد از صداهای مستقل و منتخب</p>
+    </div>
+    <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="stat-violet-2 stat-card rounded-3xl p-6">
+            <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-violet/15 border border-violet/30 text-violet flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <span class="font-mono text-[10px] text-violet/90 bg-violet/10 border border-violet/20 px-2 py-0.5 rounded-full">TRACKS</span>
+            </div>
+            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{stat.tracks }}">{{stat.tracks }}</dd>
+            <dt class="relative z-10 text-sm text-zinc-400 mt-1.5 mb-4">آهنگ فعال</dt>
+            <div class="relative z-10 stat-bar"><span class="bar-w-84"></span></div>
+        </div>
+
+        <div class="stat-cyan-2 stat-card rounded-3xl p-6">
+            <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-cyan/15 border border-cyan/30 text-cyan flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </span>
+                <span class="font-mono text-[10px] text-cyan/90 bg-cyan/10 border border-cyan/20 px-2 py-0.5 rounded-full">ALBUMS</span>
+            </div>
+            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{stats.albums}}">{{stats.albums}}</dd>
+            <dt class="relative z-10 text-sm text-zinc-400 mt-1.5 mb-4">آلبوم منتشرشده</dt>
+            <div class="relative z-10 stat-bar"><span class="bar-w-68"></span></div>
+        </div>
+
+        <div class="stat-amber-2 stat-card rounded-3xl p-6">
+            <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-amber/15 border border-amber/30 text-amber flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+                </span>
+                <span class="font-mono text-[10px] text-amber/90 bg-amber/10 border border-amber/20 px-2 py-0.5 rounded-full">ARTISTS</span>
+            </div>
+            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{ stats.artists }}">{{ stats.artists }}</dd>
+            <dt class="relative z-10 text-sm text-zinc-400 mt-1.5 mb-4">هنرمند مستقل</dt>
+            <div class="relative z-10 stat-bar"><span class="bar-w-56"></span></div>
+        </div>
+
+        <div class="stat-emerald stat-card rounded-3xl p-6">
+            <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                </span>
+                <span class="font-mono text-[10px] text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">LISTENERS</span>
+            </div>
+            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{ stats.users }}">{{ stats.users }}</dd>
+            <dt class="relative z-10 text-sm text-zinc-400 mt-1.5 mb-4">شنونده عضو</dt>
+            <div class="relative z-10 stat-bar"><span class="bar-w-92"></span></div>
+        </div>
+    </dl>
+</section>
+
+<section class="py-10 reveal flex items-center gap-4 sm:gap-6">
+    <h2 class="text-2xl font-black text-white shrink-0">ژانرها</h2>
+    <div data-genre-list class="flex-1 min-w-0 flex gap-4 overflow-x-auto py-2 pb-4 cursor-grab select-none">
+        {% for genre in genre %}
+        <a href="{% url 'music:genre_tracks' genre.slug %}" class="track-card shrink-0 w-40 sm:w-52 rounded-3xl p-6 !bg-gradient-to-bl {% cycle 'from-violet/30' 'from-cyan/30' 'from-amber/25' 'from-emerald-500/25' %} to-charcoal">
+            <h3 class="text-lg font-black text-white">{{ genre.name }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+
+<section class="py-14 reveal">
+    <div class="flex items-end justify-between mb-8">
+        <div>
+            <span class="section-eyebrow text-violet">CURATED CHART</span>
+            <h2 class="text-3xl font-black text-white mt-1">آخرین موزیک ها</h2>
+        </div>
+        <a href="songs.html" class="text-xs text-zinc-400 hover:text-white transition">مشاهده همه ←</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for track in music|slice:":4" %}
+            <div class="track-card rounded-3xl p-4 cursor-pointer" data-play-track data-title="{{ track.title }}" data-artist="{{ track.artist.name }}" data-src="{{ track.audio_file.url }}" data-cover="{{ track.cover.url }}">
+                <img src="{{ track.cover.url }}" alt="" class="w-full aspect-square rounded-2xl mb-4 object-cover">
+                <h3 class="font-bold text-white"><a href="{% url 'music:detail' track.slug %}">{{ track.title }}</a></h3>
+                <p class="text-xs text-zinc-400 mt-0.5">{{ track.artist.name }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+    
+<section class="py-10 reveal">
+    <div class="flex items-end justify-between mb-6">
+        <h2 class="text-2xl font-black text-white">آلبوم‌های تازه</h2>
+        <a href="{% url 'music:album_list' %}" class="text-xs text-zinc-400 hover:text-white">مشاهده همه ←</a>
+       
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {% for album in albums|slice:":4" %}
+            <a href="{% url 'music:album_detail' album.slug %}" class="track-card block rounded-3xl p-4">
+                <img src="{{ album.cover.url }}" alt="" class="w-full aspect-square rounded-2xl mb-3">
+                <h3 class="font-bold text-white">{{ album.name }}</h3><p class="text-xs text-zinc-400">{{ album.artist.name }}</p>
+                </a>
+
+            
+            {% endfor %}
+            </div>
+</section>
+        
+<section class="py-10 reveal">
+    <div class="flex items-end justify-between mb-6">
+        <h2 class="text-2xl font-black text-white">از مجله کنار</h2>
+        <a href="{% url 'blog:list' %}" class="text-xs text-zinc-400 hover:text-white">مشاهده همه ←</a>
+        </div>
+    <div class="grid md:grid-cols-3 gap-6">
+    {% for article in articles %}
+    <a href="{% url 'blog:detail' article.slug %}" class="track-card block rounded-3xl p-6">
+        <img src="{{ article.image.url }}" alt="" class="w-full aspect-video rounded-2xl mb-4 object-cover">
+        <span class="text-xs text-violet">۶ دقیقه مطالعه</span>
+        <h3 class="font-bold text-white mt-2 leading-7">{{ article.title }}</h3>
+    </a>
+    {% endfor %}
+    </div>
+</section>
+<!-- Queue Drawer -->
+    <aside id="queueDrawer" class="queue-drawer fixed top-24 left-4 bottom-28 w-80 max-w-[90vw] z-[90] glass-panel rounded-3xl p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.08]">
+            <h3 class="font-bold text-sm text-white">صف پخش</h3>
+            <button id="closeQueueBtn" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <div class="space-y-3 overflow-y-auto flex-1 text-xs">
+            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="طنین شبانه" data-artist="آرش سپهری">
+                <img src="assets/images/cover-01.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">طنین شبانه</div><div class="text-zinc-400">آرش سپهری</div></div>
+                <span class="font-mono text-[10px] text-cyan">3:44</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="سکوت نئون" data-artist="نیلا راد">
+                <img src="assets/images/cover-02.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">سکوت نئون</div><div class="text-zinc-400">نیلا راد</div></div>
+                <span class="font-mono text-[10px] text-zinc-400">4:12</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="فرکانس خاکستری" data-artist="سروش کاویانی">
+                <img src="assets/images/cover-03.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">فرکانس خاکستری</div><div class="text-zinc-400">سروش کاویانی</div></div>
+                <span class="font-mono text-[10px] text-zinc-400">3:28</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Persistent Glass Player Dock -->
+    <div id="playerDock" class="fixed bottom-4 inset-x-4 z-[80] max-w-5xl mx-auto glass-dock rounded-2xl px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+            <img src="assets/images/cover-01.svg" alt="" class="w-12 h-12 rounded-xl border border-white/10 object-cover">
+            <div class="min-w-0">
+                <div id="dockTitle" class="text-sm font-bold text-white truncate">طنین شبانه</div>
+                <div id="dockArtist" class="text-xs text-zinc-400 truncate">آرش سپهری</div>
+            </div>
+        </div>
+        <div class="flex-1 max-w-md flex flex-col items-center gap-1.5">
+            <div class="flex items-center gap-4">
+                <button id="dockPlayBtn" class="w-10 h-10 rounded-full bg-white text-obsidian flex items-center justify-center hover:scale-105 transition shadow-lg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+            </div>
+            <div class="hidden sm:flex items-center gap-2.5 w-full">
+                <span id="dockCurTime" class="font-mono text-[10px] text-zinc-400">0:00</span>
+                <input id="dockProgress" type="range" min="0" max="100" value="0" class="studio-range flex-1">
+                <span class="font-mono text-[10px] text-zinc-400">3:44</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden md:flex items-end gap-0.5 h-4">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+            <span class="hidden sm:inline font-mono text-[10px] text-cyan px-2 py-0.5 rounded bg-cyan/10 border border-cyan/20">HD</span>
+            <button id="dockQueueBtn" class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-zinc-300 transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/></svg>
+            </button>
+        </div>
+    </div>
+</main>
 {% endblock %}

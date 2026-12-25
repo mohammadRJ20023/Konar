@@ -3,7 +3,7 @@ from .models import Track, Artist, Album, Genre
 from core.models import Like
 from comments.models import Comment
 from blog.models import Article
-from core.models import AppStat
+
 from comments.forms import CommentForm
 from django.views.generic import ListView
 from django.contrib.contenttypes.models import ContentType
