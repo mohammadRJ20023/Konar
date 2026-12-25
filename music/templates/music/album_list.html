@@ -1,160 +1,38 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block content %}
-    <main>
-      
-      <section class="page-banner songs-banner">
-        <div class="container songs-banner-inner">
-          <div>
-            <span class="eyebrow">کتابخانه موسیقی</span>
-            <h1 class="page-title">همه آهنگ‌ها</h1>
-            <p class="page-desc">
-              جدیدترین و محبوب‌ترین ترک‌ها را پیدا کن .
-            </p>
-          </div>
 
-          <div class="songs-banner-stats">
-            <div>
-              <strong>{{ app_stats.album_count }}</strong>
-              <span>آلبوم</span>
-            </div>
-            <div>
-                
-              <strong>{{ app_stats.genre_count }}</strong>
-              <span>ژانر</span>
-              
-            </div>
-            <div>
-              <strong>{{ app_stats.artist_count }}</strong>
-              <span>هنرمند</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="list-toolbar">
-            <div>
-              <h2 class="section-title">لیست آلبوم ها</h2>
-              <span class="text-muted">{{ app_stats.album_count }} آلبوم</span>
-            </div>
-
-            <div class="list-filters">
-              
-            </div>
-          </div>
-
-          <div class="track-list songs-list">
-            {% for album in albums %}
-            <div
-              class="track-row is-top"
-              data-artist="{{ album.artist.title }} "
-              data-cover="{{ album.cover.url }}"
-              data-duration="{{ album.duration }}"
-              data-genre="{{ album.genre.first }}"
-              data-popularity="94"
-              data-src="{{ album.audio_file.url }}"
-              data-title="{{ album.title }}"
-              data-track=""
-            >
-              <span class="idx rank-badge">{{ forloop.counter }}</span>
-
-              <a class="cover-sm" href="{% url 'music:album_detail' album.slug %}">
-                <img alt="{{ album.title }}" src="{{ album.cover.url }}" />
-              </a>
-
-              <div class="meta">
-                <h4><a href="{% url 'music:album_detail' album.slug %}">{{ album.title }}</a></h4>
-                <a class="artist-link" href="{% url 'music:artist' album.artist.slug %}">{{ album.artist.name }}</a>
-              </div>
-
-              <div
-                class="waveform mini-wave"
-                data-bars="24"
-                data-progress="0"
-                data-seed="song1"
-                data-waveform=""
-                style="height: 26px"
-              ></div>
-
-              <button
-                aria-label="{{ track.ttile }}"
-                class="icon-btn"
-                data-play-track=""
-                type="button"
-              >
-                <svg fill="currentColor" viewbox="0 0 24 24">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
-                </svg>
-              </button>
-
-              
-            </div>
-             {% endfor %}
-          </div>
+    <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
         
+<div class="py-6 border-b border-white/[0.07] mb-8">
+    <span class="section-eyebrow text-cyan">RELEASES</span>
+    <h1 class="text-4xl font-black text-white mt-1">آلبوم‌ها</h1>
+    <p class="text-zinc-400 text-sm mt-2">آلبوم‌های منتخب و شنیدنی از هنرمندان مستقل.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+    {% for album in albums %}
+    <div class="track-card rounded-3xl p-4 cursor-pointer" data-play-track data-title="{{ album.title }}" data-artist="{{ album.artist.name }}">
+        <img src="{{ album.cover.url }}" class="w-full aspect-square rounded-2xl mb-4">
+        <h3 class="font-bold text-white">{{ album.title }}</h3>
+        <a href="{% url 'music:album_detail' album.slug %}" data-stop-propagation class="relative z-10 text-xs text-violet">فهرست ترک‌ها</a>
+        <p class="text-xs text-zinc-400 mt-0.5">{{ album.artist.name }}  • {{ album.created_at }}</p></div>
+    {% endfor %}
+</div>
 
-            <nav class="pagination" aria-label="صفحه‌های آهنگ‌ها">
-     
-                    {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}"><</a>
-                    {% endif %}
-                    {% for numb in page_obj.paginator.page_range %}
-                    <a href="?page={{ numb }}" class="{% if page_obj.number == numb %}active{% endif %}">{{  numb }}</a>
-                    {% endfor %}
-                    {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}">></a>
-                    {% endif %}
-            </nav>
-        </div>
-      </section>
+    <!-- Django Pagination Block: Connect to django.core.paginator.Paginator page_obj -->
+    <nav class="mt-10 glass-panel rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="صفحه‌بندی آلبوم">
+        <div class="text-xs text-zinc-400">نمایش ۱ تا ۸ از ۴۸ آلبوم (صفحه ۱ از ۶)</div>
+        <ul class="flex items-center gap-1.5 font-mono text-xs">
+            <li><a href="?page=1" class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] text-zinc-500 pointer-events-none">قبلی</a></li>
+            <li><a href="?page=1" class="px-3 py-1.5 rounded-lg bg-violet text-white font-bold shadow-[0_0_16px_rgba(124,92,255,0.45)]">1</a></li>
+            <li><a href="?page=2" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">2</a></li>
+            <li><a href="?page=3" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">3</a></li>
+            <li class="px-1 text-zinc-500">…</li>
+            <li><a href="?page=6" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">6</a></li>
+            <li><a href="?page=2" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-200 hover:border-violet/50 hover:text-white transition">بعدی</a></li>
+        </ul>
+    </nav>
+
     </main>
-
-    
-
-    <div class="global-player" data-global-player="" hidden="">
-      <img
-        alt=""
-        class="global-player-cover"
-        data-gp-cover=""
-        src="{% static 'images/cover-01.svg' %}"
-      />
-
-      <div class="global-player-meta">
-        <strong data-gp-title="">—</strong>
-        <span data-gp-artist="">—</span>
-      </div>
-
-      <button aria-label="قبلی" class="icon-btn" data-gp-prev="" type="button">‹</button>
-
-      <button aria-label="پخش" class="play-btn-circle" data-gp-play="" type="button">
-        <svg fill="currentColor" viewbox="0 0 24 24">
-          <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
-        </svg>
-      </button>
-
-      <button aria-label="بعدی" class="icon-btn" data-gp-next="" type="button">›</button>
-
-      <div class="global-player-progress">
-        <input
-          aria-label="پیشرفت پخش"
-          data-gp-progress=""
-          max="100"
-          min="0"
-          type="range"
-          value="0"
-        />
-        <div>
-          <span data-gp-current="">۰:۰۰</span>
-          <span data-gp-duration="">۰:۰۰</span>
-        </div>
-      </div>
-
-      <button aria-label="بستن" class="icon-btn" data-gp-close="" type="button">×</button>
-
-      <audio data-gp-audio="" preload="metadata"></audio>
-    </div>
-  </body>
-</html>
 {% endblock %}
