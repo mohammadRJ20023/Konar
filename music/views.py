@@ -95,10 +95,7 @@ class Artist_Track_List_View(ListView):
         
         return Track.objects.filter(artist=self.artist)
     
-    def get_context_data(self, **kwargs):
-            context = super().get_context_data(**kwargs)
-            context["app_stats"]= AppStat.objects.first()
-            return context
+    
         
  #-----------Artist_Album_List_View-----------#  
 class Artist_Album_List_View(ListView):
@@ -113,10 +110,7 @@ class Artist_Album_List_View(ListView):
         self.artist = get_object_or_404(Artist, slug = self.kwargs['slug'])
         return Album.objects.filter(artist=self.artist)
     
-    def get_context_data(self, **kwargs):
-                context = super().get_context_data(**kwargs)
-                context["app_stats"]= AppStat.objects.first()
-                return context
+    
     
 #-----------Genre_Track_List_View-----------#  
   

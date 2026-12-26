@@ -1,36 +1,161 @@
+Album detail
+ · HTML
 {% extends "base.html" %}
 {% load static %}
+ 
+{% block title %}آلبوم | کنار — KONAR MUSIC{% endblock %}
+ 
 {% block content %}
-<main>
-<section class="album-hero">
-<div class="container album-hero-inner">
-<div class="album-cover-large"><img src="{{ album.cover.url }}" alt="جلد آلبوم موج هزارم"></div>
-<div class="album-hero-info">
-
-<span class="eyebrow">صفحه آلبوم</span>
-<h1 class="page-title">{{ album.title }} </h1>
-<a class="album-artist-link" href="{% url 'music:artist' album.artist.slug %}">{{ album.artist }}</a>
-<p class="page-desc"></p>
-<div class="album-meta-grid"><div><strong>{{ album.release_date|date:"Y, m , d" }}</strong><span>سال انتشار</span></div><div><strong>{{ tracks.count }}</strong><span>ترک</span></div><div><strong>{% for track in tracks %}{{ track.genre.first }}{% endfor %}</strong><span>ژانر</span></div></div>
-<div class="album-actions"><button class="btn btn-primary" data-album-play-all type="button"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"></path></svg>پخش آلبوم</button><a class="btn btn-outline" href="{% url 'music:artist' album.artist.slug %}">مشاهده هنرمند</a></div>
-</div></div>
-</section>
-<section class="section">
-<div class="container album-layout">
-<div>
-<div class="section-head"><div><span class="eyebrow">فهرست آلبوم</span><h2 class="section-title">   ترک های {{ album.title }} </h2></div><span class="text-muted">همه قطعات</span></div>
-<div class="track-list album-track-list" data-album-queue>
-{% for track in tracks %}
-<div class="track-row is-top" data-track data-artist="{{ track.artist }}" data-album="{{ album.title }}" data-cover="{{ track.cover.url }}" data-duration="{{ track.duration }}" data-src="{{ track.audio_file.url  }}" data-title="{{ track.title }}"><span class="idx rank-badge">{{ forloop.counter }}</span><a class="cover-sm" href="{% url 'music:detail' track.slug %}"><img alt="{{ track.title }}" src="{{ track.cover.url }}"></a><div class="meta"><h4>{{ track.title }}</h4><a class="artist-link" >{{ track.artist }}</a></div><div class="waveform mini-wave" data-bars="24" data-seed="album1" data-waveform style="height:26px"></div><button class="icon-btn" data-play-track type="button" aria-label="پخش بی‌قرار"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"></path></svg></button><span class="duration">{{ track.duration_display }}</span></div>
-{% endfor %}
-</div></div>
-<aside class="album-sidebar"><div class="artist-card"><span class="eyebrow">درباره آلبوم</span><p>{{ album.bio }}</p><div class="album-side-stat"><span>منتشرشده</span><strong>{{ album.release_date|date:"Y" }}</strong></div><div class="album-side-stat"><span>تعداد قطعات</span><strong>{{ tracks.count }} ترک</strong></div></div></aside>
-</div></section>
+ 
+<main class="relative z-10 pt-28 pb-16 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-12 gap-8 items-center py-6 reveal relative">
+    <div class="md:col-span-4 cover-glow group relative">
+      <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-violet/35 via-cyan/20 to-amber/25 blur-2xl opacity-60 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+      <img
+        id="alCover"
+        src="{{ album.cover.url }}"
+        alt="کاور آلبوم"
+        class="relative w-full aspect-square object-cover rounded-3xl border border-white/15 shadow-2xl transition duration-500 group-hover:scale-[1.02]"
+      >
+    </div>
+ 
+    <div class="md:col-span-8 space-y-4 relative">
+      <span class="font-mono text-[10px] tracking-[0.22em] text-cyan px-3 py-1 rounded-full bg-cyan/10 border border-cyan/25 inline-block shadow-sm shadow-cyan/10">ALBUM • HD AUDIO</span>
+      <h1 id="alTitle" class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-l from-white via-zinc-100 to-cyan/85">شب‌های بی‌پایان</h1>
+      <p class="text-zinc-400">
+        <a id="alArtist" href="#" class="text-violet hover:text-cyan transition font-medium">آرش سپهری</a>
+        <span id="alMeta" class="text-zinc-400">، ۱۴۰۵، ۴ ترک</span>
+      </p>
+      <p id="alDesc" class="text-zinc-300 leading-8 max-w-2xl">روایتی شبانه از شهر، با سینت‌های گرم و ضرب‌های آرام.</p>
+ 
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button
+          id="alPlay"
+          type="button"
+          class="px-7 py-3 rounded-2xl bg-gradient-to-l from-violet to-cyan text-white font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-violet/25 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition duration-300"
+          data-play-track data-title="طنین شبانه" data-artist="آرش سپهری" data-src="" data-cover=""
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          <span>پخش آلبوم</span>
+        </button>
+ 
+        <button
+          id="alDownload"
+          type="button"
+          class="px-6 py-3 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-cyan/40 hover:bg-cyan/10 text-white text-sm inline-flex items-center gap-2 transition duration-300"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span>دانلود همه</span>
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- About the Album Section -->
+  <section class="py-8 reveal" aria-labelledby="aboutAlbumHeading">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/[0.08] relative overflow-hidden">
+      <div class="absolute -top-20 -left-20 w-64 h-64 bg-violet/20 rounded-full blur-[90px] pointer-events-none"></div>
+      <div class="absolute -bottom-24 right-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-[95px] pointer-events-none"></div>
+ 
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-amber">ABOUT ALBUM</span>
+            <h2 id="aboutAlbumHeading" class="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-2.5">
+              <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-amber to-violet"></span>
+              درباره آلبوم
+            </h2>
+          </div>
+          <p id="alAbout" class="text-zinc-300 text-[15px] leading-8">آلبوم «شب‌های بی‌پایان» حاصل هشت ماه ضبط میدانی و طراحی صدای آنالوگ در شب‌های تهران است. در این مجموعه، صدای باران، متروهای آخر شب و بافت‌های سینتی‌سایزر ماژولار در کنار هم قرار گرفته‌اند تا فضایی سینمایی و آرامش‌بخش بسازند. هر ترک به‌صورت پیوسته طراحی شده تا تجربه‌ی شنیدن یک‌جا و بی‌وقفه را تقویت کند.</p>
+          <blockquote id="alQuote" class="border-r-2 border-cyan pr-4 text-sm text-zinc-300 italic leading-7 bg-cyan/[0.04] py-2 rounded-l-xl">«هدف این بود که شنونده بتواند در شلوغی شهر، یک اتاق ساکت و روشن برای خودش پیدا کند.»</blockquote>
+        </div>
+ 
+        <dl class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="spec-card rounded-2xl p-4 border border-violet/20 bg-gradient-to-br from-violet/[0.08] to-transparent hover:border-violet/40 transition">
+            <dt class="text-[11px] text-zinc-400">سبک آلبوم</dt>
+            <dd id="alGenre" class="text-sm font-bold text-violet mt-1">آمبینت / الکترونیک</dd>
+          </div>
+          <div class="spec-card rounded-2xl p-4 border border-cyan/20 bg-gradient-to-br from-cyan/[0.08] to-transparent hover:border-cyan/40 transition">
+            <dt class="text-[11px] text-zinc-400">مدت کل</dt>
+            <dd id="alDuration" class="text-sm font-bold text-cyan font-mono mt-1">16:16</dd>
+          </div>
+          <div class="spec-card rounded-2xl p-4 border border-amber/20 bg-gradient-to-br from-amber/[0.08] to-transparent hover:border-amber/40 transition">
+            <dt class="text-[11px] text-zinc-400">پخش و انتشار</dt>
+            <dd id="alLabel" class="text-sm font-bold text-amber mt-1">کنار موزیک</dd>
+          </div>
+          <div class="spec-card rounded-2xl p-4 border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] to-transparent hover:border-emerald-500/40 transition">
+            <dt class="text-[11px] text-zinc-400">حال‌وهوا</dt>
+            <dd id="alMaster" class="text-sm font-bold text-emerald-400 mt-1">آرام و شبانه</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+ 
+  <h2 class="text-2xl font-black text-white mt-8 mb-4 flex items-center gap-2.5">
+    <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-violet to-cyan"></span>
+    فهرست ترک‌ها
+  </h2>
+  <ol id="alTracks" class="glass-panel rounded-3xl p-2 divide-y divide-white/[0.05] border border-white/[0.08] reveal">
+    <li class="flex items-center gap-3 p-2.5 sm:p-3">
+      <span class="font-mono text-xs text-zinc-500 w-6 text-center shrink-0">01</span>
+      <button type="button" class="flex-1 flex items-center gap-4 text-right p-1.5 rounded-xl" data-play-track data-title="طنین شبانه" data-artist="آرش سپهری" data-src="" data-cover="">
+        <img src="" alt="" class="w-11 h-11 rounded-lg">
+        <b class="flex-1 text-sm text-white">طنین شبانه</b>
+        <span class="font-mono text-xs text-zinc-500">3:44</span>
+      </button>
+      <button type="button" class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet flex items-center justify-center shrink-0" data-download="" data-title="طنین شبانه" aria-label="دانلود طنین شبانه"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+    </li>
+    <li class="flex items-center gap-3 p-2.5 sm:p-3">
+      <span class="font-mono text-xs text-zinc-500 w-6 text-center shrink-0">02</span>
+      <button type="button" class="flex-1 flex items-center gap-4 text-right p-1.5 rounded-xl" data-play-track data-title="چراغ‌های دور" data-artist="آرش سپهری" data-src="" data-cover="">
+        <img src="" alt="" class="w-11 h-11 rounded-lg">
+        <b class="flex-1 text-sm text-white">چراغ‌های دور</b>
+        <span class="font-mono text-xs text-zinc-500">4:02</span>
+      </button>
+      <button type="button" class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet flex items-center justify-center shrink-0" data-download="" data-title="چراغ‌های دور" aria-label="دانلود چراغ‌های دور"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+    </li>
+    <li class="flex items-center gap-3 p-2.5 sm:p-3">
+      <span class="font-mono text-xs text-zinc-500 w-6 text-center shrink-0">03</span>
+      <button type="button" class="flex-1 flex items-center gap-4 text-right p-1.5 rounded-xl" data-play-track data-title="خیابان خالی" data-artist="آرش سپهری" data-src="" data-cover="">
+        <img src="" alt="" class="w-11 h-11 rounded-lg">
+        <b class="flex-1 text-sm text-white">خیابان خالی</b>
+        <span class="font-mono text-xs text-zinc-500">3:19</span>
+      </button>
+      <button type="button" class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet flex items-center justify-center shrink-0" data-download="" data-title="خیابان خالی" aria-label="دانلود خیابان خالی"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+    </li>
+    <li class="flex items-center gap-3 p-2.5 sm:p-3">
+      <span class="font-mono text-xs text-zinc-500 w-6 text-center shrink-0">04</span>
+      <button type="button" class="flex-1 flex items-center gap-4 text-right p-1.5 rounded-xl" data-play-track data-title="سپیده" data-artist="آرش سپهری" data-src="" data-cover="">
+        <img src="" alt="" class="w-11 h-11 rounded-lg">
+        <b class="flex-1 text-sm text-white">سپیده</b>
+        <span class="font-mono text-xs text-zinc-500">5:11</span>
+      </button>
+      <button type="button" class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet flex items-center justify-center shrink-0" data-download="" data-title="سپیده" aria-label="دانلود سپیده"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button>
+    </li>
+  </ol>
+ 
+  <h2 class="text-2xl font-black text-white mt-10 mb-4 flex items-center gap-2.5">
+    <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-amber to-emerald-400"></span>
+    آلبوم‌های دیگر
+  </h2>
+  <div id="alMore" class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal">
+    <a href="#" class="track-card rounded-2xl p-3">
+      <img src="" alt="" class="w-full rounded-xl mb-2">
+      <b class="block text-sm text-white">شهر شیشه‌ای</b>
+      <span class="text-xs text-zinc-400">نیلا راد</span>
+    </a>
+    <a href="#" class="track-card rounded-2xl p-3">
+      <img src="" alt="" class="w-full rounded-xl mb-2">
+      <b class="block text-sm text-white">موج‌های سرد</b>
+      <span class="text-xs text-zinc-400">سروش کاویانی</span>
+    </a>
+    <a href="#" class="track-card rounded-2xl p-3">
+      <img src="" alt="" class="w-full rounded-xl mb-2">
+      <b class="block text-sm text-white">انعکاس</b>
+      <span class="text-xs text-zinc-400">مهسا تهرانی</span>
+    </a>
+  </div>
 </main>
-<div class="global-player" data-global-player hidden></div>
-
-<script>
-document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-album-play-all]');if(!b)return;b.addEventListener('click',()=>{const first=document.querySelector('.album-track-list [data-track]');if(first&&window.KonarPlayer)window.KonarPlayer.playTrack(first,true);});});
-</script>
-</body></html>
 {% endblock %}
+ 

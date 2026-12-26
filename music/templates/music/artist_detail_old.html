@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+    <main>
+      <section class="artist-hero">
+        <div class="container artist-hero-inner">
+          <div class="artist-avatar-wrap">
+            <img
+              alt="{{ artist.name }}"
+              id="artist-avatar"
+              src="{{ artist.image.url }}"
+            />
+            <span aria-label="هنرمند تأییدشده" class="artist-verified">✓</span>
+          </div>
+          <div class="artist-main">
+            <span class="eyebrow">صفحه هنرمند</span>
+            <h1 class="detail-title" id="artist-name">{{ artist.name }}</h1>
+            
+            <div class="artist-stats">
+              <div>
+                <strong id="artist-track-count">{{tracks.count}}</strong>
+                <span>ترک</span>
+              </div>
+              <div>
+                <strong>{{ albums.count }}</strong>
+                <span>آلبوم</span>
+              </div>
+            </div>
+            <div class="artist-cta-row">
+              <a class="btn btn-primary" href="{% url 'music:artist_tracks' artist.slug %}">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M4 6h16M4 12h10M4 18h16"></path>
+                </svg>
+                همه آهنگ‌ها
+              </a>
+              <a class="btn btn-outline" href="{% url 'music:artist_albums' artist.slug %}">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <circle cx="12" cy="12" r="8.4"></circle>
+                  <circle cx="12" cy="12" r="2.2"></circle>
+                </svg>
+                همه آلبوم‌ها
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container artist-layout">
+          <div>
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">درباره هنرمند</span>
+                <h2 class="section-title">{{ artist.name  }}</h2>
+              </div>
+            </div>
+            <div class="bio-copy">
+              <p>{{ artist.bio }}
+              </p>
+            </div>
+            <blockquote class="bio-quote">
+              «برای من موسیقی یعنی نوشتن نامه‌ای که هیچ‌وقت نمی‌فرستم؛ فقط باید
+              یک‌جایی شنیده شود.»
+            </blockquote>
+            <div class="tag-list bio-tags">
+            {% for tracks in tracks %}
+              {% for genre in tracks.genre.all %}
+              <span class="tag">{{ genre.name }}</span>
+              {% endfor %}
+            {% endfor %}
+              
+            </div>
+            <div class="bio-highlights">
+              
+              <div class="highlight-card">
+                <strong>{{ albums.count}}</strong>
+                <span>آلبوم کامل منتشرشده</span>
+              </div>
+              <div class="highlight-card">
+                <strong>{{ tracks.count}}</strong>
+                <span>ترک های منتشرشده</span>
+              </div>
+              
+            </div>
+          </div>
+          <aside class="artist-sidebar">
+            <div class="artist-card">
+              <span class="eyebrow">آلبوم‌ها</span>
+              <div class="album-mini">
+                {% for album in albums %}
+                <img alt="" src="{{ album.cover.url }}" >
+                
+                <div>
+                  <a  href="{% url 'music:album_detail' album.slug %}" ><strong>{{ album.title }}</strong></a>
+                  <span>{{album.release_date|date:"Y"}} · {{ album.tracks.count }} ترک</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            
+          </aside>
+        </div>
+      </section>
+      <section class="section" id="artist-albums" style="padding-top: 0">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">کارنامه هنری</span>
+              <h2 class="section-title">آلبوم‌های {{ artist.name }} </h2>
+            </div>
+            <a class="btn btn-outline btn-sm" href="{% url 'music:artist_tracks' artist.slug %}">
+              مشاهده تک‌آهنگ‌ها 
+            </a>
+          </div>
+          <div class="grid-2 album-grid">
+            {% for album in albums|slice:"0:2" %}
+            <div class="track-card">
+              <a class="track-card-cover" href="{% url 'music:album_detail' album.slug %}">
+                <img alt="{{ album.name }}" src="{{ album.cover.url  }}" />
+                <div class="play-overlay">
+                  <span class="play-btn-circle">
+                    <svg fill="currentColor" viewbox="0 0 24 24">
+                      <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+                    </svg>
+                  </span>
+                </div>
+              {% endfor %}
+              </a>
+              <div class="track-card-body">
+                <span class="kind">آلبوم · ۸ ترک · ۱۴۰۴</span>
+                <h3>موج هزارم</h3>
+                <span class="artist">آرمان کیا</span>
+              </div>
+            
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="global-player" data-global-player="" hidden="">
+      <img
+        alt=""
+        class="global-player-cover"
+        data-gp-cover=""
+        src="{% static 'images/cover-01.svg' %}"
+      />
+      <div class="global-player-meta">
+        <strong data-gp-title="">—</strong>
+        <span data-gp-artist="">—</span>
+      </div>
+      <button aria-label="قبلی" class="icon-btn" data-gp-prev="" type="button">
+        ‹
+      </button>
+      <button
+        aria-label="پخش"
+        class="play-btn-circle"
+        data-gp-play=""
+        type="button"
+      >
+        <svg fill="currentColor" viewbox="0 0 24 24">
+          <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+        </svg>
+      </button>
+      <button aria-label="بعدی" class="icon-btn" data-gp-next="" type="button">
+        ›
+      </button>
+      <div class="global-player-progress">
+        <input
+          aria-label="پیشرفت پخش"
+          data-gp-progress=""
+          max="100"
+          min="0"
+          type="range"
+          value="0"
+        />
+        <div>
+          <span data-gp-current="">۰:۰۰</span>
+          <span data-gp-duration="">۰:۰۰</span>
+        </div>
+      </div>
+      <button aria-label="بستن" class="icon-btn" data-gp-close="" type="button">
+        ×
+      </button>
+      <audio data-gp-audio="" preload="metadata"></audio>
+    </div>
+{% endblock %}
