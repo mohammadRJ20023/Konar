@@ -35,8 +35,11 @@ class Artist(models.Model):
 class Album(models.Model):
     title = models.CharField(max_length=200)
     artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name="albums")
+    genre = models.ForeignKey(Genre, on_delete=models.CASCADE, related_name="genre")
     cover = models.ImageField(upload_to="images/Album")  
     bio = models.TextField()
+    listen_time = models.CharField(null=True, blank=True)
+    mode = models.CharField( max_length=50)
     release_date = models.DateField(null=True , blank=True)
     created_at = models.DateTimeField(auto_now_add=True) 
     slug = models.SlugField(unique=True, blank=True)

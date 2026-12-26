@@ -144,10 +144,18 @@ def Artist_Detail_View(request, slug):
 
 def Album_detail_View(reqeust, slug):
     
-    album = get_object_or_404(Album.objects.prefetch_related("tracks"), slug=slug)
+    album = get_object_or_404(
+        Album.objects.select_related("artist", "genre").prefetch_related("tracks"),
+        slug=slug
+    )
+    other_albums = Album.objects.exclude(
+        artist=album.artist
+    ).select_related("artist").order_by("-created_at")[:3]
+    
     context ={
         "album":album,
-        "tracks": album.tracks.all()
+        "tracks": album.tracks.all(),
+        "other_albums": other_albums
     }
     
     return render(reqeust, "music/album_detail.html", context)
