@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-
+{% block title %} آلبوم | کنار — KONAR MUSIC {% endblock %}
 {% block content %}
 
     <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
@@ -16,23 +16,35 @@
         <img src="{{ album.cover.url }}" class="w-full aspect-square rounded-2xl mb-4">
         <h3 class="font-bold text-white">{{ album.title }}</h3>
         <a href="{% url 'music:album_detail' album.slug %}" data-stop-propagation class="relative z-10 text-xs text-violet">فهرست ترک‌ها</a>
-        <p class="text-xs text-zinc-400 mt-0.5">{{ album.artist.name }}  • {{ album.created_at }}</p></div>
+        <p class="text-xs text-zinc-400 mt-0.5">{{ album.artist.name }}  • {{ album.release_date|date:'d F Y' }}</p></div>
     {% endfor %}
 </div>
 
-    <!-- Django Pagination Block: Connect to django.core.paginator.Paginator page_obj -->
-    <nav class="mt-10 glass-panel rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="صفحه‌بندی آلبوم">
-        <div class="text-xs text-zinc-400">نمایش ۱ تا ۸ از ۴۸ آلبوم (صفحه ۱ از ۶)</div>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-10 glass-panel rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="pagination">
+        <div class="text-xs text-zinc-400">
+            نمایش {{ page_obj.start_index }} تا {{ page_obj.end_index }} از {{ page_obj.paginator.count }} آهنگ
+            (صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }})
+        </div>
         <ul class="flex items-center gap-1.5 font-mono text-xs">
-            <li><a href="?page=1" class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] text-zinc-500 pointer-events-none">قبلی</a></li>
-            <li><a href="?page=1" class="px-3 py-1.5 rounded-lg bg-violet text-white font-bold shadow-[0_0_16px_rgba(124,92,255,0.45)]">1</a></li>
-            <li><a href="?page=2" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">2</a></li>
-            <li><a href="?page=3" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">3</a></li>
-            <li class="px-1 text-zinc-500">…</li>
-            <li><a href="?page=6" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">6</a></li>
-            <li><a href="?page=2" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-200 hover:border-violet/50 hover:text-white transition">بعدی</a></li>
+            {% if page_obj.has_previous %}
+            <li><a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-200 hover:border-violet/50 hover:text-white transition">قبلی</a></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                <li><span aria-current="page" class="px-3 py-1.5 rounded-lg bg-violet text-white font-bold shadow-[0_0_16px_rgba(124,92,255,0.45)]">{{ num }}</span></li>
+                {% else %}
+                <li><a href="?page={{ num }}" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-300 hover:border-violet/50 hover:text-white transition">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li><a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-zinc-200 hover:border-violet/50 hover:text-white transition">بعدی</a></li>
+            {% endif %}
         </ul>
     </nav>
+    {% endif %}
 
     </main>
 {% endblock %}
