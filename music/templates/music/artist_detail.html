@@ -25,11 +25,7 @@
         <span class="font-mono text-[10px] text-cyan px-2.5 py-1 rounded-full bg-cyan/10 border border-cyan/25 shadow-sm shadow-cyan/10">VERIFIED ARTIST</span>
         <h1 class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-white via-zinc-100 to-cyan/80 mt-2">{{ artist.name }}</h1>
         
-        <div class="flex flex-wrap gap-2 mt-4">
-            <span class="text-[11px] px-3 py-1 rounded-full bg-violet/10 border border-violet/25 text-violet">آمبینت</span>
-            <span class="text-[11px] px-3 py-1 rounded-full bg-cyan/10 border border-cyan/25 text-cyan">الکترونیک</span>
-            <span class="text-[11px] px-3 py-1 rounded-full bg-amber/10 border border-amber/25 text-amber">شبانه</span>
-        </div>
+        
     </div>
 </div>
 
@@ -94,7 +90,7 @@
         </h2>
         <a href="{% url 'music:artist_tracks' artist.slug %}" class="text-xs text-cyan hover:text-white transition">مشاهده همه ←</a>
     </div>
-    
+    {% if tracks %}
     <div class="glass-panel rounded-3xl p-2 divide-y divide-white/[0.05] border border-white/[0.08]">
         {% for track in tracks|slice:"0:4" %}
         <button type="button" class="group w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-violet/[0.08] text-right transition" data-src="{{ track.audio_file.url }}" data-play-track data-title="{{ track.title }}" data-artist="{{ artist.name }}">
@@ -107,10 +103,12 @@
         </button>
         {% endfor %}
     </div>
+{% endif %}
 
 </section>
 
 <section class="py-10 reveal">
+    {% if albums %}
     <div class="flex items-end justify-between mb-6">
         <h2 class="text-2xl font-black text-white flex items-center gap-2.5">
             <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-amber to-violet"></span>
@@ -127,6 +125,7 @@
         </a>
         {% endfor %}
     </div>
+{% endif %}
 </section>
 </main>
 
