@@ -21,7 +21,7 @@ class LoginForm(forms.Form):
         max_length=300,
         required=True,
         widget=forms.TextInput(attrs={
-            "class": "field",
+            "class":"w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "example@email.com",
             "type": "text"
         })
@@ -31,7 +31,7 @@ class LoginForm(forms.Form):
         label="رمز عبور",
         required=True,
         widget=forms.PasswordInput(attrs={
-            "class": "field",
+            "class": "w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "••••••••",
             "type": "password"
         })
@@ -87,6 +87,7 @@ class RegisterForm(forms.Form):
         label="نام کاربری",
         required=True,
         widget=forms.TextInput(attrs={
+            "class": "w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "نام کاربری شما"
         })
     )
@@ -94,6 +95,7 @@ class RegisterForm(forms.Form):
         required=True,
         label="ایمیل",
         widget=forms.EmailInput(attrs={
+            "class": "w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "example@email.com"
         })
     )
@@ -101,6 +103,7 @@ class RegisterForm(forms.Form):
         required=True,
         label="رمز عبور",
         widget=forms.PasswordInput(attrs={
+            "class": "w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "حداقل ۸ کاراکتر"
         }),
         validators=[password_validator]
@@ -109,6 +112,7 @@ class RegisterForm(forms.Form):
         required=True,
         label="تکرار رمز عبور",
         widget=forms.PasswordInput(attrs={
+            "class": "w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white",
             "placeholder": "حداقل ۸ کاراکتر"
         })
     )

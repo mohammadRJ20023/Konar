@@ -1,156 +1,191 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ورود یا ثبت‌نام | کنار</title>
-<meta name="description" content="وارد حساب کاربری کنار شوید یا یک حساب تازه بسازید و به دنیای موسیقی بی‌پایان دسترسی پیدا کنید.">
+{% extends "base.html" %}
 
-<link rel="icon" href="{% static 'images/logo-mark.svg' %}" type="image/svg+xml">
-<link rel="stylesheet" href="{% static 'css/variables.css' %}">
-<link rel="stylesheet" href="{% static  'css/base.css' %}">
-<link rel="stylesheet" href="{% static 'css/components.css' %}">
-<link rel="stylesheet" href="{% static 'css/layout.css' %}" >
-<link rel="stylesheet" href="{% static  'css/responsive.css' %}">
-</head>
-<body>
+{% block title %}ورود / ثبت‌نام | کنار — KONAR MUSIC{% endblock %}
 
-<div class="auth-wrap">
+{% block content %}
 
-  <!-- ========== سمت برند ========== -->
-  <div class="auth-side">
-    <a href="index.html" class="logo">
-      <img src="{% static 'images/logo-mark.svg' %}" alt="نماد کنار">
-      کنار<span class="sub">KONAR</span>
-    </a>
+<main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
 
-    <div>
-      <p class="auth-quote">«موسیقی زبانی‌ست که نیازی به ترجمه ندارد؛ کنار فقط آن را به تو نزدیک‌تر می‌کند.»</p>
-      <p class="auth-quote-by">— تیم کنار</p>
+    <div class="max-w-md mx-auto py-12 reveal">
 
-      <div class="waveform is-live" data-waveform data-bars="40" data-progress="55" data-seed="auth-side" style="height:60px; margin-top:36px; position:relative; z-index:1;"></div>
-    </div>
+        <div class="glass-panel rounded-3xl p-8">
 
-    <div style="position:relative; z-index:1; display:flex; gap:34px;">
-      <div><span class="num" style="font-family:var(--font-mono); color:var(--gold); font-size:20px;">۴۸ هزار+</span><br><span class="text-muted" style="font-size:12.5px;">ترک در دسترس</span></div>
-      <div><span class="num" style="font-family:var(--font-mono); color:var(--gold); font-size:20px;">۹۲۰+</span><br><span class="text-muted" style="font-size:12.5px;">یادداشت تحلیلی</span></div>
-    </div>
-  </div>
+            <h1 class="text-2xl font-black text-white text-center">
+                ورود به کنار
+            </h1>
 
-  <!-- ========== سمت فرم ========== -->
-  <div class="auth-form-side">
-    <div class="auth-box">
-      <a href="index.html" class="logo" style="display:none;"></a>
+            <p class="text-xs text-zinc-400 text-center mt-1 mb-6">
+                ساخت پلی‌لیست، ذخیره آهنگ‌ها و تجربه شنیداری شخصی
+            </p>
 
-      <div class="tabs" data-tabs style="margin-bottom:30px;">
-        <button class="tab-btn {% if active_tab == 'signin' %} is-active {% endif %}"  data-tab-target="signin">ورود</button>
-        <button class="tab-btn {% if active_tab == 'signup' %} is-active {% endif %}" data-tab-target="signup">ثبت‌نام</button>
-      </div>
+            <!-- تب‌ها -->
+            <div class="flex gap-2 p-1 rounded-xl bg-obsidian/60 border border-white/[0.06] mb-6">
 
-      <!-- ---------- فرم ورود ---------- -->
-      <div class="tab-panel {% if active_tab == 'signin' %} is-active {% endif %}" data-tab-panel="signin">
-        <h1>خوش برگشتی</h1>
-        <p class="lead">برای ادامه‌ی شنیدن، وارد حساب کاربری‌ات شو.</p>
+                <button
+                    type="button"
+                    data-tab-target="t-login"
+                    class="flex-1 py-2 rounded-lg text-xs font-bold transition {% if active_tab == 'signup' %}text-zinc-400{% else %}bg-white text-obsidian{% endif %}">
+                    ورود
+                </button>
 
-        <form action="{% url 'accounts:login' %}" method="post">
-           {% csrf_token %}
-          <div class="field">
-                {% if form.login.errors %}
-                  <div class="alert alert-danger ">{{ form.login.errors }}</div>
-                {%endif%}
+                <button
+                    type="button"
+                    data-tab-target="t-reg"
+                    class="flex-1 py-2 rounded-lg text-xs font-bold transition {% if active_tab == 'signup' %}bg-white text-obsidian{% else %}text-zinc-400{% endif %}">
+                    ثبت‌نام
+                </button>
 
-                {{ form.login.label}}
+            </div>
 
-                {{ form.login}}
-                
-          </div>
-          <div class="field">
-                {% if form.password.errors %}
-                  <div class="alert alert-danger ">{{ form.password.errors }}</div>
-                {%endif%}
 
-                {{ form.password.label}}
+            <!-- ================= ورود ================= -->
 
-                {{ form.password}}
-          </div>
+            <form
+                action="{% url 'accounts:login' %}"
+                id="t-login"
+                data-tab-panel
+                method="post"
+                class="space-y-4 {% if active_tab == 'signup' %}hidden{% endif %}">
 
-          <div class="field-row">
-                <label
-        class="checkbox-row"
-        for="{{ form.remember_me.id_for_label }}"
-    >
-        {{ form.remember_me }}
-        <span>{{ form.remember_me.label }}</span>
-    </label>
-          </div>
+                {% csrf_token %}
 
-          <button type="submit" class="btn btn-primary btn-block">ورود به حساب</button>
-        </form>
+                {% if form.non_field_errors %}
+                    <div class="text-xs text-red-400">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
 
-        <div class="divider-or">یا ادامه با</div>
-        <div class="social-auth">
-          <a href="#" class="btn btn-outline">گوگل</a>
-          <a href="#" class="btn btn-outline">اپل</a>
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ form.login.label }}
+                    </label>
+
+                    {{ form.login }}
+
+                    {% if form.login.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ form.login.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ form.password.label }}
+                    </label>
+
+                    {{ form.password }}
+
+                    {% if form.password.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ form.password.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="flex items-center justify-between">
+
+                    <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer">
+                        {{ form.remember_me }}
+                        مرا به خاطر بسپار
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-violet text-white font-bold text-sm">
+                    ورود به حساب
+                </button>
+
+            </form>
+
+
+            <!-- ================= ثبت نام ================= -->
+
+            <form
+                action="{% url 'accounts:register' %}"
+                id="t-reg"
+                data-tab-panel
+                method="post"
+                class="space-y-4 {% if active_tab != 'signup' %}hidden{% endif %}">
+
+                {% csrf_token %}
+
+                {% if register_form.non_field_errors %}
+                    <div class="text-xs text-red-400">
+                        {{ register_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ register_form.username.label }}
+                    </label>
+
+                    {{ register_form.username }}
+
+                    {% if register_form.username.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ register_form.username.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ register_form.email.label }}
+                    </label>
+
+                    {{ register_form.email }}
+
+                    {% if register_form.email.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ register_form.email.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ register_form.password.label }}
+                    </label>
+
+                    {{ register_form.password }}
+
+                    {% if register_form.password.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ register_form.password.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-sm text-zinc-300 mb-2">
+                        {{ register_form.password1.label }}
+                    </label>
+
+                    {{ register_form.password1 }}
+
+                    {% if register_form.password1.errors %}
+                        <div class="text-xs text-red-400 mt-2">
+                            {{ register_form.password1.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-violet text-white font-bold text-sm">
+                    ساخت حساب کاربری
+                </button>
+
+            </form>
+
         </div>
-      </div>
 
-      <!-- ---------- فرم ثبت‌نام ---------- -->
-      <div class="tab-panel {% if active_tab == 'signup' %} is-active {% endif %}" data-tab-panel="signup">
-        <h1>ساخت حساب تازه</h1>
-        <p class="lead">در چند ثانیه عضو شو و پلی‌لیست شخصی‌ات را بساز.</p>
-
-        <form action="{% url 'accounts:register' %}" method="post">
-            {% csrf_token %}
-          <div class="field">
-                {% if register_form.username.errors %}
-                  <div class="alert alert-danger ">{{ register_form.username.errors }}</div>
-                {%endif%}
-
-                {{ register_form.username.label}}
-
-                {{ register_form.username}}
-          </div>
-          <div class="field">
-                {% if register_form.email.errors %}
-                  <div class="alert alert-danger ">{{ register_form.email.errors }}</div>
-                {%endif%}
-
-                {{ register_form.email.label}}
-
-                {{ register_form.email}}
-          </div>
-          <div class="field">
-              {% if register_form.password.errors %}
-                  <div class="alert alert-danger ">{{ register_form.password.errors }}</div>
-                {%endif%}
-
-                {{ register_form.password.label}}
-
-                {{ register_form.password}}
-          </div>
-          <div class="field">
-              {% if register_form.password1.errors %}
-                  <div class="alert alert-danger ">{{ register_form.password1.errors }}</div>
-                {%endif%}
-
-                {{ register_form.password1.label}}
-
-                {{ register_form.password1}}
-          </div>
-
-
-          <div class="field-row">
-            <label class="checkbox-row"><input type="checkbox" required> با <a href="#" class="text-gold">قوانین کنار</a> موافقم</label>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block">ساخت حساب</button>
-        </form>
-      </div>
     </div>
-  </div>
-</div>
 
-<script src="{% static 'js/main.js' %}"></script>
-</body>
-</html>
+</main>
+
+{% endblock %}

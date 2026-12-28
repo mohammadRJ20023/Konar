@@ -26,14 +26,17 @@
             </div>
 
             <div class="flex items-center gap-2.5">
-                <a href="admin.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] text-zinc-300 hover:text-white text-xs transition">ادمین</a>
-                <button id="topQueueBtn" title="صف پخش" class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] flex items-center justify-center text-zinc-300 hover:text-white transition">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M19 11v7l3-2"/></svg>
-                </button>
-                <a href="login.html" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
+                {% if request.user_is_authenticated %}
+                    <a href="{% url 'core:home' %}" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white">ک</div>
+                    <span class="hidden md:inline text-xs font-medium text-zinc-200">{{ user.full_name}}</span>
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
                     <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white">ک</div>
                     <span class="hidden md:inline text-xs font-medium text-zinc-200">ورود</span>
                 </a>
+                {% endif %}
             </div>
         </nav>
     </header>

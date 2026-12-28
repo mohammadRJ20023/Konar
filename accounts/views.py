@@ -45,29 +45,29 @@ def LogoutView(request):
     
     
 def RegisterView(request):
-    
-    
+    if request.user.is_authenticated:
+        return redirect("core:home")
+
     if request.method == "POST":
-        
         register_form = RegisterForm(request.POST)
-        
+
         if register_form.is_valid():
-            
-            username = form.cleaned_data.get("username")
-            email = form.cleaned_data.get("email")
-            password = form.cleaned_data.get("password")
-            
-            user=User.objects.create_user(username=username, email=email, password=password)
-            login (request, user)
+            data = register_form.cleaned_data
+            user = User.objects.create_user(
+                username=data["username"],
+                email=data["email"],
+                password=data["password"],
+            )
+            login(request, user)
             return redirect("core:home")
     else:
-        
         register_form = RegisterForm()
-        
-    form = LoginForm()
-        
-    return render(request, "accounts/login.html", {"register_form":register_form, "form":form, "active_tab":"signup"})
 
+    return render(request, "accounts/login.html", {
+        "form": LoginForm(),
+        "register_form": register_form,
+        "active_tab": "signup",
+    })
 
 
 def UserDashboard(request):
