@@ -1,230 +1,333 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %} {{article.title}} | وبلاگ کنار {% endblock %}
+
+{% block title %}مقاله | کنار — KONAR MUSIC{% endblock %}
+
 {% block content %}
+    
 
+    <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
 
-
-
-<main>
-
-  <!-- ========== هیرو مقاله ========== -->
-  <section class="article-hero">
-    <div class="container" style="max-width:900px;">
-      <span class="badge badge-wine">{{ article.category.title }}</span>
-      <h1> {{ article.title }} </h1>
-      <div class="article-meta-row">
-        <img src="{{ article.author.profile.avatar.url }}" alt="">
-        <span>{{ article.author.username }}</span>
-        <span>·</span>
-        <span>{{ article.created_at|date:"Y, m , d" }}</span>
-        <span>·</span>
-        <span>{{ article.reading_time }} دقیقه مطالعه</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="container" style="max-width:1180px;">
-    <div class="article-cover">
-      <img src="{{ article.image.url }}" alt="جلد مقاله موج هزارم">
-    </div>
-  </div>
-
-  <!-- ========== بدنه‌ی مقاله ========== -->
-  <section class="container article-layout" style="padding-bottom:70px;">
-
-    <!-- اشتراک‌گذاری -->
-    <div class="article-share">
-      <button type="button"
-        class="icon-btn like-btn"
-        data-url="{% url 'music:like' 'article' article.id %}"
-        aria-label="پسندیدن">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 21s-7.5-4.9-10-9.2C.3 8.4 2 4.5 6 4.2c2.2-.2 3.8 1 6 3.3 2.2-2.3 3.8-3.5 6-3.3 4 .3 5.7 4.2 4 7.6C19.5 16.1 12 21 12 21z"/>
-  </svg>
-  <span class="like-count"></span>
-</button>
-      <button class="icon-btn" aria-label="اشتراک‌گذاری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg></button>
-      <button class="icon-btn" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg></button>
-    </div>
-
-    <!-- متن مقاله -->
-    <article class="article-body">
-      
-
-      <h2>{{ article.title }}</h2>
-      <p>
-        {{ article.body|slice:":100" }}
-      </p>
-      {% if article.quotes %}
-      <blockquote>
-        {{ article.quotes }}
-      </blockquote>
-      {% endif %}
-
-      <p>
-        {{ article.body|slice:"100:" }}
-      </p>
-
-      <!-- کارت معرفی ترک داخل مقاله -->
-      <div class="embed-track" data-track data-title="{{ article.track.title }}" data-artist="{{ article.track.artist.name }}" data-cover="{{ article.track.cover.url }}" data-duration="{{ article.track.duration }}" data-src="{{ article.track.audio_file.url }}">
-        <img src="{{ article.track.cover.url }}" alt="بی‌قرار">
-        <div class="meta">
-          <span>در حال بررسی</span>
-          <h4>{{ article.track.title }}</h4>
-          <p>{{ article.track.artist.name }}</p>
-        </div>
-        <button type="button" data-play-track class="play-btn-circle" aria-label="پخش بی‌قرار" style="margin-inline-start:auto;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"></path></svg></button>
-        <a href="{% url 'music:detail' article.track.slug %}" class="btn btn-outline btn-sm">جزئیات</a>
-      </div>
-
-      
-      <!-- جعبه‌ی نویسنده -->
-      <div class="author-box">
-        <img src="{{ article.author.profile.avatar.url }}" alt="محمد رستمی">
-        <div>
-          <h4> {{ article.author.username }}</h4>
-          <p>{{ article.author.profile.bio  }}</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- سایدبار -->
-    <aside>
-      <div class="sidebar-box">
-        <h4>محبوب‌ترین یادداشت‌ها</h4>
-          {% for article in popular_articles %}
-        <div class="popular-post">
-        <a href="{% url 'blog:detail' article.slug %}"><img src="{{ article.image.url }}" alt=""></a>
-          <div><h5>{{ article.title }}</h5><span>{{ article.view_count }}  بازدید</span></div>
-        </div>
-      {% endfor %}
+<article class="max-w-3xl mx-auto py-8 reveal">
+    <span class="font-mono text-[11px] text-amber">KONAR JOURNAL • {{ article.reading_time }} MIN READ</span>
+    <h1 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-6 leading-tight">{{ article.title }}</h1>
+    <img src="{{ article.image.url }}" alt="چرا وینیل در عصر استریم دوباره زنده شد؟" class="w-full aspect-video rounded-3xl mb-6 object-cover border border-white/10 shadow-2xl">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 text-zinc-300 leading-8 space-y-4">
+        <p>{{ article.body }}</p>
         
-      </div>
-      <div class="sidebar-box">
-        <h4>دسته‌بندی‌ها</h4>
-          {% for category in categories %}
-        <div class="sidebar-tag-list">
-          <a href="blog.html" class="tag is-active">{{ category.title }}</a>
-          {% endfor %}
-          
+    </div>
+
+    <!-- Article Action Bar: Like, Share, Comments -->
+    <div class="glass-panel rounded-2xl p-4 mt-5 flex flex-wrap items-center justify-between gap-3 border border-white/[0.08]">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-like-btn data-post-id="vinyl-revival" data-count="142" class="btn-like inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-medium text-zinc-200 hover:text-white">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>پسندیدن</span>
+                <span data-like-count class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/[0.06]">۱۴۲</span>
+            </button>
+
+            <a href="#blogComments" class="btn-fx inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-medium text-zinc-200 hover:text-white">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>نظرات</span>
+                <span data-comment-count class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/[0.06]">۳</span>
+            </a>
         </div>
-      </div>
-    </aside>
-  </section>
 
-<section class="container" id="comments-section">
+        <div class="relative" data-share-wrapper>
+            <button type="button" data-share-btn data-share-menu="articleShareMenu" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet/20 border border-violet/40 text-sm font-bold text-white hover:bg-violet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                <span>اشتراک‌گذاری</span>
+            </button>
+            <div id="articleShareMenu" class="share-menu hidden absolute left-0 mt-2 w-48 glass-panel rounded-2xl p-2 border border-white/[0.12] shadow-2xl z-30 space-y-1 text-xs">
+                <button type="button" data-share-copy class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] text-right">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>کپی لینک مقاله</span>
+                </button>
+                <a data-share-platform="telegram" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
+                    <span>تلگرام</span>
+                </a>
+                <a data-share-platform="whatsapp" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
+                    <span>واتساپ</span>
+                </a>
+                <a data-share-platform="x" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
+                    <span>ایکس (توییتر)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</article>
 
-  
+```html
+<section id="blogComments" class="max-w-3xl mx-auto py-8 reveal"
+         aria-labelledby="commentsHeading">
 
-    {% if comments %}
+    <!-- Header -->
+    <div class="flex items-end justify-between mb-6">
+        <div>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-cyan">
+                DISCUSSION
+            </span>
 
-        <div class="comment-list">
+            <h2 id="commentsHeading"
+                class="text-2xl font-black text-white mt-1">
+                نظرات خوانندگان
+                (<span data-comment-count>{{ comments|length }}</span>)
+            </h2>
+        </div>
+    </div>
 
-            {% for comment in comments %}
+    <!-- Comments List -->
+    <div id="blogCommentsList" class="space-y-4">
 
-                <div class="comment" data-comment-id="{{ comment.id }}">
-                    <img alt="" src="{{ comment.user.profile.avatar.url }}"/>
+        {% for comment in comments %}
 
-                    <div class="comment-content">
-                        <div class="head">
-                            <h5>{{ comment.user.username }}</h5>
-                            <span>{{ comment.created_at|date:"Y/m/d" }}</span>
-                        </div>
+            <article data-comment-item
+                     data-comment-id="{{ comment.id }}"
+                     class="glass-panel rounded-2xl p-5 border border-white/[0.07] space-y-3">
 
-                        <p>{{ comment.body }}</p>
+                <div class="flex items-center justify-between gap-3">
 
-                        <button
-                            class="comment-reply-btn"
-                            data-comment-id="{{ comment.id }}"
-                            type="button">
-                            پاسخ
-                        </button>
-                    </div>
-                </div>
+                    <div class="flex items-center gap-3">
 
-                {% if comment.replies.all %}
-                    <div class="comment-replies">
-                        {% for reply in comment.replies.all %}
-                            <div class="comment comment-reply" data-comment-id="{{ reply.id }}">
-                                <img alt="" src="{{ reply.user.profile.avatar.url }}"/>
-
-                                <div class="comment-content">
-                                    <div class="head">
-                                        <h5>{{ reply.user.username }}</h5>
-                                        <span>{{ reply.created_at|date:"Y/m/d" }}</span>
-                                    </div>
-
-                                    <p>{{ reply.body }}</p>
-
-                                    <button
-                                        class="comment-reply-btn"
-                                        data-comment-id="{{ reply.id }}"
-                                        type="button">
-                                        پاسخ
-                                    </button>
+                        {% if comment.user.profile.avatar %}
+                            <img
+                                src="{{ comment.user.profile.avatar.url }}"
+                                alt="{{ comment.user.username }}"
+                                class="w-10 h-10 rounded-full object-cover shrink-0 border border-white/10"
+                            />
+                        {% else %}
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-violet to-cyan p-[1.5px] shrink-0">
+                                <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center text-sm font-black text-white">
+                                    {{ comment.user.username|slice:":1"|upper }}
                                 </div>
                             </div>
-                        {% endfor %}
+                        {% endif %}
+
+                        <div>
+                            <div class="font-bold text-sm text-white">
+                                {{ comment.user.username }}
+                            </div>
+
+                            <div class="text-[11px] text-zinc-500">
+                                {{ comment.created_at|date:"Y/m/d" }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-like inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400 hover:text-white transition">
+
+                        <svg width="13" height="13" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+
+                        <span data-like-count>0</span>
+                    </button>
+
+                </div>
+
+                <p class="text-sm text-zinc-300 leading-7 break-words">
+                    {{ comment.body|linebreaksbr }}
+                </p>
+
+                {% if request.user.is_authenticated %}
+                    <div class="flex items-center gap-3 pt-1">
+                        <button
+                            class="comment-reply-btn text-xs font-semibold text-violet hover:underline transition"
+                            data-comment-id="{{ comment.id }}"
+                            data-comment-author="{{ comment.user.username }}"
+                            type="button">
+                            پاسخ به نظر
+                        </button>
                     </div>
                 {% endif %}
 
-            {% endfor %}
+            </article>
 
-        </div>
+            <!-- Replies -->
+            {% if comment.replies.all %}
+
+                <div class="mr-6 sm:mr-10 pr-4 border-r border-white/10 space-y-3">
+
+                    {% for reply in comment.replies.all %}
+
+                        <article data-comment-item
+                                 data-comment-id="{{ reply.id }}"
+                                 class="glass-panel rounded-2xl p-4 border border-white/[0.07] space-y-3">
+
+                            <div class="flex items-center justify-between gap-3">
+
+                                <div class="flex items-center gap-3">
+
+                                    {% if reply.user.profile.avatar %}
+                                        <img
+                                            src="{{ reply.user.profile.avatar.url }}"
+                                            alt="{{ reply.user.username }}"
+                                            class="w-9 h-9 rounded-full object-cover shrink-0 border border-white/10"
+                                        />
+                                    {% else %}
+                                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber to-violet p-[1.5px] shrink-0">
+                                            <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center text-xs font-black text-white">
+                                                {{ reply.user.username|slice:":1"|upper }}
+                                            </div>
+                                        </div>
+                                    {% endif %}
+
+                                    <div>
+                                        <div class="font-bold text-sm text-white">
+                                            {{ reply.user.username }}
+                                        </div>
+
+                                        <div class="text-[11px] text-zinc-500">
+                                            {{ reply.created_at|date:"Y/m/d" }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <p class="text-sm text-zinc-300 leading-7 break-words">
+                                {{ reply.body|linebreaksbr }}
+                            </p>
+
+                            {% if request.user.is_authenticated %}
+                                <button
+                                    class="comment-reply-btn text-xs font-semibold text-violet hover:underline"
+                                    data-comment-id="{{ comment.id }}"
+                                    data-comment-author="{{ reply.user.username }}"
+                                    type="button">
+                                    پاسخ
+                                </button>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <div class="glass-panel rounded-2xl p-6 text-center border border-white/[0.07]">
+                <p class="text-sm text-zinc-500">
+                    هنوز دیدگاهی ثبت نشده است.
+                    اولین نفری باش که نظرت را می‌نویسد!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Comment Form -->
+    {% if request.user.is_authenticated %}
+
+        <form id="comment-form"
+              method="post"
+              class="glass-panel rounded-3xl p-6 space-y-4 border border-white/[0.08] mt-6">
+
+            {% csrf_token %}
+
+            <input id="comment-parent"
+                   name="parent"
+                   type="hidden"
+                   value="">
+
+            <!-- Reply Banner -->
+            <div id="reply-banner"
+                 class="hidden items-center justify-between px-4 py-2 rounded-xl bg-obsidian border border-violet/40 text-xs text-white/80">
+
+                <span>
+                    در حال پاسخ به
+                    <strong id="reply-target-name" class="text-white"></strong>
+                </span>
+
+                <button type="button"
+                        id="cancel-reply-btn"
+                        class="text-violet hover:underline">
+                    لغو پاسخ
+                </button>
+
+            </div>
+
+            <textarea
+                id="id_body"
+                name="body"
+                required
+                rows="3"
+                aria-label="متن نظر"
+                placeholder="دیدگاه یا تجربه‌ی خود را درباره این مقاله بنویسید…"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/[0.08] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet transition leading-7"></textarea>
+
+            <div class="flex items-center justify-between">
+
+                <p id="comment-message"
+                   class="text-xs text-emerald-400"
+                   role="status"></p>
+
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-violet text-white font-bold text-sm inline-flex items-center gap-2 hover:opacity-95 transition">
+
+                    <svg width="15" height="15" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+
+                    <span>ارسال نظر</span>
+
+                </button>
+
+            </div>
+
+        </form>
 
     {% else %}
 
-        <div class="comment-list">
-            <p class="text-muted" style="font-size:14px;">
-                هنوز دیدگاهی برای این ترک ثبت نشده است.
-            </p>
+        <div class="glass-panel rounded-3xl p-6 mt-6 text-center text-sm text-white/75">
+
+            برای ثبت دیدگاه ابتدا
+
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}"
+               class="text-violet font-bold hover:underline">
+                وارد حساب کاربری
+            </a>
+
+            شوید.
+
         </div>
 
     {% endif %}
 
-    <form class="comment-form" id="comment-form" method="post" style="margin-top:26px;">
-        {% csrf_token %}
-
-        <input id="comment-parent" name="parent" type="hidden" value="">
-
-        <div class="field">
-            <label for="{{ form.body.id_for_label }}">دیدگاه شما</label>
-            {{ form.body }}
-            {% if form.body.errors %}
-                <div class="form-message">{{ form.body.errors }}</div>
-            {% endif %}
-        </div>
-
-        <button class="btn btn-primary btn-sm" type="submit">ارسال دیدگاه</button>
-        <p class="form-message" id="comment-message" role="status"></p>
-    </form>
-  
 </section>
 
-  <!-- ========== مقالات مرتبط ========== -->
-  <section class="section" style="padding-top:0;">
-    
-    <div class="container">
-      <div class="section-head">
-        <div><span class="eyebrow">ادامه‌ی مطالعه</span><h2 class="section-title" style="font-size:26px;">مقالات مرتبط</h2></div>
-      </div>
-      <div class="grid-3">
-        {% for article in recent_articles %}
-        <article class="post-card">
-          <a href="{% url 'blog:detail' article.slug %}"><img src="{{ article.image.url }}" alt=""></a>
-          <div class="content">
-            <span class="badge badge-gold">{{ article.category.title}}</span>
-            <a href="{% url 'blog:detail' article.slug %}"><h3>{{ article.title }}</h3></a>
-            <div class="post-meta"><img src="{{ article.author.profile.avatar.url }}" alt=""><span>{{ article.author.username }}</span> · <span>{{ article.created_at|date:"Y, m , d" }}</span></div>
-          </div>
-        </article>
-      {% endfor %}
+
+<section class="py-10 reveal">
+    <div class="flex items-end justify-between mb-6">
+        <h2 class="text-2xl font-black text-white">بیشتر بخوانید</h2>
+        <a href="{% url 'blog:list' %}" class="text-xs text-zinc-400 hover:text-white transition">مشاهده همه ←</a>
+        </div>
         
-      </div>
-    </div>
-  </section>
-
-
+        <div class="grid md:grid-cols-3 gap-6">
+            {% for article in recent_articles %}
+            <a href="{% url 'blog:detail' article.slug %}" class="track-card block rounded-3xl p-6">
+            <img src="{{ article.image.url }}" alt="" class="w-full aspect-video rounded-2xl mb-4 object-cover">
+            <span class="text-xs text-violet">{{ article.reading_time }} دقیقه مطالعه</span>
+            <h3 class="font-bold text-white mt-2 leading-7">{{ article.title }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    
+</section>
 </main>
+
 {% endblock %}

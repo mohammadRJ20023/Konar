@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} {{article.title}} | وبلاگ کنار {% endblock %}
+{% block content %}
+
+
+
+
+<main>
+
+  <!-- ========== هیرو مقاله ========== -->
+  <section class="article-hero">
+    <div class="container" style="max-width:900px;">
+      <span class="badge badge-wine">{{ article.category.title }}</span>
+      <h1> {{ article.title }} </h1>
+      <div class="article-meta-row">
+        <img src="{{ article.author.profile.avatar.url }}" alt="">
+        <span>{{ article.author.username }}</span>
+        <span>·</span>
+        <span>{{ article.created_at|date:"Y, m , d" }}</span>
+        <span>·</span>
+        <span>{{ article.reading_time }} دقیقه مطالعه</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="max-width:1180px;">
+    <div class="article-cover">
+      <img src="{{ article.image.url }}" alt="جلد مقاله موج هزارم">
+    </div>
+  </div>
+
+  <!-- ========== بدنه‌ی مقاله ========== -->
+  <section class="container article-layout" style="padding-bottom:70px;">
+
+    <!-- اشتراک‌گذاری -->
+    <div class="article-share">
+      <button type="button"
+        class="icon-btn like-btn"
+        data-url="{% url 'music:like' 'article' article.id %}"
+        aria-label="پسندیدن">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s-7.5-4.9-10-9.2C.3 8.4 2 4.5 6 4.2c2.2-.2 3.8 1 6 3.3 2.2-2.3 3.8-3.5 6-3.3 4 .3 5.7 4.2 4 7.6C19.5 16.1 12 21 12 21z"/>
+  </svg>
+  <span class="like-count"></span>
+</button>
+      <button class="icon-btn" aria-label="اشتراک‌گذاری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg></button>
+      <button class="icon-btn" aria-label="ذخیره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg></button>
+    </div>
+
+    <!-- متن مقاله -->
+    <article class="article-body">
+      
+
+      <h2>{{ article.title }}</h2>
+      <p>
+        {{ article.body|slice:":100" }}
+      </p>
+      {% if article.quotes %}
+      <blockquote>
+        {{ article.quotes }}
+      </blockquote>
+      {% endif %}
+
+      <p>
+        {{ article.body|slice:"100:" }}
+      </p>
+
+      <!-- کارت معرفی ترک داخل مقاله -->
+      <div class="embed-track" data-track data-title="{{ article.track.title }}" data-artist="{{ article.track.artist.name }}" data-cover="{{ article.track.cover.url }}" data-duration="{{ article.track.duration }}" data-src="{{ article.track.audio_file.url }}">
+        <img src="{{ article.track.cover.url }}" alt="بی‌قرار">
+        <div class="meta">
+          <span>در حال بررسی</span>
+          <h4>{{ article.track.title }}</h4>
+          <p>{{ article.track.artist.name }}</p>
+        </div>
+        <button type="button" data-play-track class="play-btn-circle" aria-label="پخش بی‌قرار" style="margin-inline-start:auto;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"></path></svg></button>
+        <a href="{% url 'music:detail' article.track.slug %}" class="btn btn-outline btn-sm">جزئیات</a>
+      </div>
+
+      
+      <!-- جعبه‌ی نویسنده -->
+      <div class="author-box">
+        <img src="{{ article.author.profile.avatar.url }}" alt="محمد رستمی">
+        <div>
+          <h4> {{ article.author.username }}</h4>
+          <p>{{ article.author.profile.bio  }}</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- سایدبار -->
+    <aside>
+      <div class="sidebar-box">
+        <h4>محبوب‌ترین یادداشت‌ها</h4>
+          {% for article in popular_articles %}
+        <div class="popular-post">
+        <a href="{% url 'blog:detail' article.slug %}"><img src="{{ article.image.url }}" alt=""></a>
+          <div><h5>{{ article.title }}</h5><span>{{ article.view_count }}  بازدید</span></div>
+        </div>
+      {% endfor %}
+        
+      </div>
+      <div class="sidebar-box">
+        <h4>دسته‌بندی‌ها</h4>
+          {% for category in categories %}
+        <div class="sidebar-tag-list">
+          <a href="blog.html" class="tag is-active">{{ category.title }}</a>
+          {% endfor %}
+          
+        </div>
+      </div>
+    </aside>
+  </section>
+
+<section class="container" id="comments-section">
+
+  
+
+    {% if comments %}
+
+        <div class="comment-list">
+
+            {% for comment in comments %}
+
+                <div class="comment" data-comment-id="{{ comment.id }}">
+                    <img alt="" src="{{ comment.user.profile.avatar.url }}"/>
+
+                    <div class="comment-content">
+                        <div class="head">
+                            <h5>{{ comment.user.username }}</h5>
+                            <span>{{ comment.created_at|date:"Y/m/d" }}</span>
+                        </div>
+
+                        <p>{{ comment.body }}</p>
+
+                        <button
+                            class="comment-reply-btn"
+                            data-comment-id="{{ comment.id }}"
+                            type="button">
+                            پاسخ
+                        </button>
+                    </div>
+                </div>
+
+                {% if comment.replies.all %}
+                    <div class="comment-replies">
+                        {% for reply in comment.replies.all %}
+                            <div class="comment comment-reply" data-comment-id="{{ reply.id }}">
+                                <img alt="" src="{{ reply.user.profile.avatar.url }}"/>
+
+                                <div class="comment-content">
+                                    <div class="head">
+                                        <h5>{{ reply.user.username }}</h5>
+                                        <span>{{ reply.created_at|date:"Y/m/d" }}</span>
+                                    </div>
+
+                                    <p>{{ reply.body }}</p>
+
+                                    <button
+                                        class="comment-reply-btn"
+                                        data-comment-id="{{ reply.id }}"
+                                        type="button">
+                                        پاسخ
+                                    </button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="comment-list">
+            <p class="text-muted" style="font-size:14px;">
+                هنوز دیدگاهی برای این ترک ثبت نشده است.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <form class="comment-form" id="comment-form" method="post" style="margin-top:26px;">
+        {% csrf_token %}
+
+        <input id="comment-parent" name="parent" type="hidden" value="">
+
+        <div class="field">
+            <label for="{{ form.body.id_for_label }}">دیدگاه شما</label>
+            {{ form.body }}
+            {% if form.body.errors %}
+                <div class="form-message">{{ form.body.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button class="btn btn-primary btn-sm" type="submit">ارسال دیدگاه</button>
+        <p class="form-message" id="comment-message" role="status"></p>
+    </form>
+  
+</section>
+
+  <!-- ========== مقالات مرتبط ========== -->
+  <section class="section" style="padding-top:0;">
+    
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">ادامه‌ی مطالعه</span><h2 class="section-title" style="font-size:26px;">مقالات مرتبط</h2></div>
+      </div>
+      <div class="grid-3">
+        {% for article in recent_articles %}
+        <article class="post-card">
+          <a href="{% url 'blog:detail' article.slug %}"><img src="{{ article.image.url }}" alt=""></a>
+          <div class="content">
+            <span class="badge badge-gold">{{ article.category.title}}</span>
+            <a href="{% url 'blog:detail' article.slug %}"><h3>{{ article.title }}</h3></a>
+            <div class="post-meta"><img src="{{ article.author.profile.avatar.url }}" alt=""><span>{{ article.author.username }}</span> · <span>{{ article.created_at|date:"Y, m , d" }}</span></div>
+          </div>
+        </article>
+      {% endfor %}
+        
+      </div>
+    </div>
+  </section>
+
+
+</main>
+{% endblock %}

@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 
-{% block content %}
-    
-    <title>مجله کنار | کنار — KONAR MUSIC</title>
+{% block title %}مجله کنار | کنار — KONAR MUSIC{% endblock %}
 
+{% block content %}
 
     <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
         
@@ -15,8 +14,8 @@
     {% for article in articles %}
     <article class="track-card rounded-3xl p-6 flex flex-col">
         <a href="{% url 'blog:detail' article.slug %}" tabindex="-1" aria-hidden="true"><img src="{{ article.image.url }}" alt="" class="w-full aspect-video rounded-2xl mb-4 object-cover"></a>
-        <span class="font-mono text-[10px] text-violet">6 MIN READ</span>
-        <h2 class="text-xl font-bold text-white mt-2"><a href="blog-detail.html" class="hover:text-violet transition">{{ article.title }}</a></h2>
+        <span class="font-mono text-[10px] text-violet">{{ article.reading_time }} MIN READ</span>
+        <h2 class="text-xl font-bold text-white mt-2"><a href="{% url 'blog:detail' article.slug %}" class="hover:text-violet transition">{{ article.title }}</a></h2>
         <p class="text-sm text-zinc-400 mt-2 flex-1">{{ article.body|slice:"0:60" }}</p>
         <div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-white/[0.06] relative z-10">
             <div class="flex items-center gap-2">
