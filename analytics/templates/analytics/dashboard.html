@@ -1,323 +1,522 @@
-{% load static %}<!DOCTYPE html>
-<html dir="rtl" lang="fa">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>داشبورد مدیریت | کنار</title>
-<meta content="داشبورد مدیریتی کنار؛ آمار کاربران، بازدید، مرورگر، سیستم‌عامل و لاگ ورود و خروج." name="description"/>
-<link href="{% static '/images/logo-mark.svg' %}" rel="icon" type="image/svg+xml"/>
-<link href="{% static '/css/variables.css' %}" rel="stylesheet"/>
-<link href="{% static '/css/base.css' %}" rel="stylesheet"/>
-<link href="{% static '/css/components.css' %}" rel="stylesheet"/>
-<link href="{% static '/css/layout.css' %}" rel="stylesheet"/>
-<link href="{% static '/css/responsive.css' %}" rel="stylesheet"/>
-<link href="{% static '/css/dashboard.css' %}" rel="stylesheet"/>
-</head>
-<body class="inner-page dashboard-page admin-page">
+```django
+{% extends "base.html" %}
+{% load static %}
 
-<!-- ========== هدر ========== -->
-<header class="site-header">
-<div class="container header-inner">
-<a class="logo" href="/"><img alt="نماد کنار" src="{% static '/images/logo-mark.svg' %}"/>کنار<span class="sub">KONAR</span></a>
-<nav class="main-nav">
-<a href="/">خانه</a>
-<a class="is-active" href="#">مدیریت</a>
-</nav>
-<div class="header-actions">
-<a class="btn btn-primary btn-sm" href="/admin/" rel="noopener" target="_blank">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16" height="16"><path d="M12 3l8 4v5c0 4.4-3.1 8.2-8 9-4.9-.8-8-4.6-8-9V7l8-4z"></path><path d="M9.5 12.2l1.8 1.8 3.4-3.6"></path></svg>
-پنل ادمین جنگو
-</a>
-<button aria-expanded="false" aria-label="باز کردن منو" class="nav-toggle"><span></span><span></span><span></span></button>
-</div>
-</div>
-<div class="mobile-nav-panel">
-<a href="/">خانه</a>
-<a href="/admin/">پنل ادمین جنگو</a>
-</div>
-</header>
+{% block title %}داشبورد مدیریت | کنار{% endblock %}
 
-<div class="dashboard-wrap">
+{% block content %}
 
-<!-- ========== سایدبار ========== -->
-<aside class="dashboard-sidebar">
-<div class="user-mini">
-<img alt="" src="{% static '/images/avatar-01.svg' %}"/>
-<div><h5>{{ request.user.get_full_name|default:request.user.username }}</h5><span>دسترسی کامل</span></div>
-</div>
+<main class="relative z-10 pt-28 pb-16 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
 
-<nav class="dash-nav">
-<a class="is-active" data-dashboard-target="overview" href="#overview">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="5" x2="5" y1="20" y2="12"></line><line x1="12" x2="12" y1="20" y2="6"></line><line x1="19" x2="19" y1="20" y2="15"></line></svg>
-نمای کلی
-</a>
-<a data-dashboard-target="traffic" href="#traffic">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg>
-بازدید و ترافیک
-</a>
-<a data-dashboard-target="tech" href="#tech">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4"></path></svg>
-مرورگر و دستگاه
-</a>
-<a data-dashboard-target="users" href="#users">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
-کاربران
-</a>
-<a data-dashboard-target="logs" href="#logs">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><line x1="10" x2="3" y1="12" y2="12"></line><path d="M6 8l-4 4 4 4"></path></svg>
-لاگ ورود و خروج
-</a>
-<a href="/admin/" rel="noopener" style="margin-top:14px; color:var(--gold);" target="_blank">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3l8 4v5c0 4.4-3.1 8.2-8 9-4.9-.8-8-4.6-8-9V7l8-4z"></path></svg>
-پنل ادمین جنگو
-</a>
-</nav>
-</aside>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-<!-- ========== محتوای اصلی ========== -->
-<main class="dashboard-main">
+    <!-- سایدبار -->
+    <aside class="lg:col-span-3 glass-panel rounded-3xl p-5 h-fit">
 
-<!-- ---------- نمای کلی ---------- -->
-<section class="dashboard-section is-active" data-dashboard-section="overview">
-<div class="dash-header">
-<div><span class="eyebrow">آمار سایت</span><h1>داشبورد مدیریت</h1></div>
-</div>
+        <div class="flex items-center gap-3 pb-5 border-b border-white/[0.07]">
+            <img src="{% static 'images/avatar-01.svg' %}"
+                 class="w-12 h-12 rounded-full" alt="">
 
-<!-- 📅 فیلتر زمانی — واقعاً کار می‌کنه: هرکدوم یه لینک با ?range=... هست -->
-<div class="admin-filterbar range-switch">
-<label>📅 بازه زمانی:</label>
-<a class="btn btn-sm {% if selected_range == 'today' %}btn-primary{% endif %}" href="?range=today#overview">امروز</a>
-<a class="btn btn-sm {% if selected_range == '7d' %}btn-primary{% endif %}" href="?range=7d#overview">۷ روز اخیر</a>
-<a class="btn btn-sm {% if selected_range == '30d' %}btn-primary{% endif %}" href="?range=30d#overview">۳۰ روز اخیر</a>
-<span class="admin-badge is-live" style="margin-inline-start:auto;"><i class="live-dot"></i> داده‌ها زنده هستند</span>
-</div>
+            <div>
+                <h3 class="text-white font-bold">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h3>
+                <span class="text-xs text-zinc-400">مدیر کنار</span>
+            </div>
+        </div>
 
-<div class="stat-grid">
-<div class="stat-card"><span class="num">{{ total_users }}</span><div class="label">👤 کل کاربران</div><span class="trend up">{{ new_users_week }}+ کاربر این هفته</span></div>
-<div class="stat-card"><span class="num">{{ active_users|add:active_visitors }}</span><div class="label">🟢 کاربران فعال (۳۰ دقیقه اخیر)</div><span class="trend up">{{ active_visitors }} مهمان · {{ active_users }} عضو</span></div>
-<div class="stat-card"><span class="num">{{ today_visits }}</span><div class="label">👀 بازدید امروز</div></div>
-<div class="stat-card"><span class="num">{{ last_7_days }}</span><div class="label">👀 بازدید بازه‌ی انتخابی</div></div>
-</div>
+        <div class="font-bold text-white py-4">
+            مدیریت سایت
+        </div>
 
-<div class="grid-2" style="grid-template-columns:1.5fr 1fr; align-items:start;">
-<!-- 👀 نمودار بازدید ۷ روز اخیر -->
-<div class="sidebar-box">
-<h4>👀 بازدید ۷ روز اخیر</h4>
-<div class="mini-chart">
-{% for day in visits_last_7_days %}
-<div class="chart-col"><span class="chart-num">{{ day.count }}</span><div class="chart-bar" style="height:{{ day.percentage }}%;"></div><span class="chart-day">{{ day.label }}</span></div>
-{% endfor %}
-</div>
-</div>
+        <nav class="space-y-2">
 
-<!-- 🟢 کاربران فعال لحظه‌ای -->
-<div class="sidebar-box">
-<h4>🟢 آنلاین در ۳۰ دقیقه اخیر <span>{{ active_users|add:active_visitors }} نفر</span></h4>
-{% for v in active_sessions %}
-<div class="log-row">
-<span class="log-icon is-in">{% if v.user %}👤{% else %}👥{% endif %}</span>
-<div class="log-meta"><strong>{{ v.user.username|default:"مهمان" }}</strong><span>{{ v.path }} · {{ v.ip|default:"—" }}</span></div>
-<time>{{ v.created_at|timesince }} پیش</time>
-</div>
-{% empty %}
-<p class="admin-empty">کسی الان فعال نیست.</p>
-{% endfor %}
-</div>
-</div>
+            <a href="#overview" data-dashboard-target="overview"
+               class="admin-tab block px-4 py-3 rounded-xl bg-violet/20 text-white text-sm">
+                نمای کلی
+            </a>
 
-<!-- 📄 پربازدیدترین صفحات -->
-<div class="sidebar-box" style="margin-top:22px;">
-<h4>📄 پربازدیدترین صفحات <span>بازه‌ی انتخابی</span></h4>
-{% for p in top_pages %}
-<div class="bar-row"><span class="bar-label">{{ p.path }}</span><span class="bar-value">{{ p.total }}</span><span class="bar-track"><span class="bar-fill" style="width:{{ p.percentage }}%"></span></span></div>
-{% empty %}
-<p class="admin-empty">بازدیدی توی این بازه نیست.</p>
-{% endfor %}
-</div>
-</section>
+            <a href="#traffic" data-dashboard-target="traffic"
+               class="admin-tab block px-4 py-3 rounded-xl text-zinc-400 hover:bg-white/[0.05] text-sm">
+                بازدید و ترافیک
+            </a>
 
-<!-- ---------- بازدید و ترافیک ---------- -->
-<section class="dashboard-section" data-dashboard-section="traffic">
-<div class="dash-header"><div><span class="eyebrow">ترافیک</span><h1>بازدید و صفحات</h1></div></div>
+            <a href="#tech" data-dashboard-target="tech"
+               class="admin-tab block px-4 py-3 rounded-xl text-zinc-400 hover:bg-white/[0.05] text-sm">
+                مرورگر و دستگاه
+            </a>
 
-<!-- 🔎 جست‌وجو - سمت سرور؛ همین صفحه دوباره با ?visit_q=... لود میشه -->
-<form class="admin-filterbar" method="get" action="#traffic">
-<input type="hidden" name="range" value="{{ selected_range }}"/>
-<input class="grow" name="visit_q" placeholder="🔎 جست‌وجوی مسیر، IP یا کاربر ..." type="search" value="{{ visit_search }}"/>
-<button class="btn btn-sm" type="submit">جست‌وجو</button>
-</form>
+            <a href="#users" data-dashboard-target="users"
+               class="admin-tab block px-4 py-3 rounded-xl text-zinc-400 hover:bg-white/[0.05] text-sm">
+                کاربران
+            </a>
 
-<div class="sidebar-box">
-<h4>📄 لیست بازدیدها <span>بازه‌ی انتخابی</span></h4>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>کاربر</th>
-<th>مسیر</th>
-<th>IP</th>
-<th>مرورگر</th>
-<th>سیستم‌عامل</th>
-<th>زمان</th>
-</tr>
-</thead>
-<tbody>
-{% for v in traffic_visits %}
-<tr>
-<td>{{ v.user.username|default:"مهمان" }}</td>
-<td><code>{{ v.path }}</code></td>
-<td>{{ v.ip|default:"—" }}</td>
-<td>{{ v.browser|default:"—" }}</td>
-<td>{{ v.os|default:"—" }}</td>
-<td>{{ v.created_at|timesince }} پیش</td>
-</tr>
-{% empty %}
-<tr><td colspan="6">چیزی پیدا نشد.</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-{% if traffic_visits.paginator.num_pages > 1 %}
-<div class="pagination">
-{% if traffic_visits.has_previous %}<a href="?range={{ selected_range }}&visit_q={{ visit_search|urlencode }}&vpage={{ traffic_visits.previous_page_number }}#traffic">« قبلی</a>{% endif %}
-<span>صفحه {{ traffic_visits.number }} از {{ traffic_visits.paginator.num_pages }}</span>
-{% if traffic_visits.has_next %}<a href="?range={{ selected_range }}&visit_q={{ visit_search|urlencode }}&vpage={{ traffic_visits.next_page_number }}#traffic">بعدی »</a>{% endif %}
-</div>
-{% endif %}
-</div>
-</section>
+            <a href="#logs" data-dashboard-target="logs"
+               class="admin-tab block px-4 py-3 rounded-xl text-zinc-400 hover:bg-white/[0.05] text-sm">
+                لاگ ورود و خروج
+            </a>
 
-<!-- ---------- مرورگر و دستگاه ---------- -->
-<section class="dashboard-section" data-dashboard-section="tech">
-<div class="dash-header"><div><span class="eyebrow">تحلیل فنی</span><h1>مرورگر، سیستم‌عامل و دستگاه</h1></div></div>
+            <a href="/admin/" target="_blank"
+               class="block px-4 py-3 rounded-xl text-amber text-sm hover:bg-white/[0.05]">
+                پنل مدیریت Django
+            </a>
 
-<div class="grid-2" style="align-items:start;">
-<!-- 🌐 مرورگرها -->
-<div class="sidebar-box">
-<h4>🌐 مرورگرها <span>بازه‌ی انتخابی</span></h4>
-{% for b in browsers %}
-<div class="bar-row"><span class="bar-label">{{ b.browser }}</span><span class="bar-value">{{ b.percentage }}٪</span><span class="bar-track"><span class="bar-fill" style="width:{{ b.percentage }}%"></span></span></div>
-{% empty %}
-<p class="admin-empty">داده‌ای نیست.</p>
-{% endfor %}
-</div>
+        </nav>
 
-<!-- 💻 سیستم‌عامل‌ها -->
-<div class="sidebar-box">
-<h4>💻 سیستم‌عامل‌ها <span>بازه‌ی انتخابی</span></h4>
-{% for o in operating_systems %}
-<div class="bar-row is-cyan"><span class="bar-label">{{ o.os }}</span><span class="bar-value">{{ o.percentage }}٪</span><span class="bar-track"><span class="bar-fill" style="width:{{ o.percentage }}%"></span></span></div>
-{% empty %}
-<p class="admin-empty">داده‌ای نیست.</p>
-{% endfor %}
-</div>
-</div>
+    </aside>
 
-<!-- 📱 دستگاه‌ها -->
-<div class="sidebar-box" style="margin-top:22px;">
-<h4>📱 دستگاه‌ها</h4>
-{% for d in devices %}
-<div class="bar-row"><span class="bar-label">{{ d.device }}</span><span class="bar-value">{{ d.percentage }}٪</span><span class="bar-track"><span class="bar-fill" style="width:{{ d.percentage }}%"></span></span></div>
-{% empty %}
-<p class="admin-empty">داده‌ای نیست.</p>
-{% endfor %}
-</div>
-</section>
 
-<!-- ---------- کاربران ---------- -->
-<section class="dashboard-section" data-dashboard-section="users">
-<div class="dash-header"><div><span class="eyebrow">مدیریت</span><h1>کاربران</h1></div>
-<a class="btn btn-outline btn-sm" href="/admin/auth/user/" rel="noopener" target="_blank">مدیریت کاربران در جنگو</a>
-</div>
+    <!-- محتوای داشبورد -->
+    <div class="lg:col-span-9 space-y-6">
 
-<div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
-<div class="stat-card"><span class="num">{{ total_users }}</span><div class="label">👤 کل کاربران ثبت‌نام‌شده</div></div>
-<div class="stat-card"><span class="num">{{ active_users }}</span><div class="label">🟢 آنلاین (۳۰ دقیقه اخیر)</div></div>
-<div class="stat-card"><span class="num">{{ new_users_week }}</span><div class="label">🆕 عضو جدید این هفته</div></div>
-</div>
+        <!-- نمای کلی -->
+        <section data-dashboard-section="overview">
 
-<!-- 🔎 جست‌وجوی کاربر - سمت سرور -->
-<form class="admin-filterbar" method="get" action="#users">
-<input type="hidden" name="range" value="{{ selected_range }}"/>
-<input class="grow" name="user_q" placeholder="🔎 جست‌وجوی نام کاربری، ایمیل یا IP ..." type="search" value="{{ user_search }}"/>
-<button class="btn btn-sm" type="submit">جست‌وجو</button>
-</form>
+            <div class="mb-6">
+                <span class="text-xs text-violet">مدیریت سایت</span>
+                <h1 class="text-2xl font-black text-white mt-2">
+                    داشبورد مدیریت
+                </h1>
+            </div>
 
-<div class="sidebar-box">
-<h4>📊 جدول کاربران</h4>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>کاربر</th>
-<th>ایمیل</th>
-<th>تاریخ عضویت</th>
-</tr>
-</thead>
-<tbody>
-{% for u in users_page %}
-<tr>
-<td><div class="user-cell"><img alt="" src="{% static '/images/avatar-01.svg' %}"/><div><strong>{{ u.username }}</strong></div></div></td>
-<td>{{ u.email|default:"—" }}</td>
-<td>{{ u.date_joined|date:"Y-m-d" }}</td>
-</tr>
-{% empty %}
-<tr><td colspan="3">کاربری پیدا نشد.</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-{% if users_page.paginator.num_pages > 1 %}
-<div class="pagination">
-{% if users_page.has_previous %}<a href="?range={{ selected_range }}&user_q={{ user_search|urlencode }}&upage={{ users_page.previous_page_number }}#users">« قبلی</a>{% endif %}
-<span>صفحه {{ users_page.number }} از {{ users_page.paginator.num_pages }}</span>
-{% if users_page.has_next %}<a href="?range={{ selected_range }}&user_q={{ user_search|urlencode }}&upage={{ users_page.next_page_number }}#users">بعدی »</a>{% endif %}
-</div>
-{% endif %}
-</div>
-</section>
+            <!-- فیلتر زمانی -->
+            <div class="glass-panel rounded-2xl p-4 mb-5 flex flex-wrap items-center gap-3">
 
-<!-- ---------- لاگ ورود و خروج ---------- -->
-<section class="dashboard-section" data-dashboard-section="logs">
-<div class="dash-header"><div><span class="eyebrow">امنیت</span><h1>🔐 لاگ ورود و خروج کاربران</h1></div></div>
+                <span class="text-sm text-zinc-400">بازه زمانی:</span>
 
-<!-- 🔎 جست‌وجو + فیلتر نوع - سمت سرور -->
-<form class="admin-filterbar" method="get" action="#logs">
-<input type="hidden" name="range" value="{{ selected_range }}"/>
-<input class="grow" name="log_q" placeholder="🔎 جست‌وجوی کاربر یا IP ..." type="search" value="{{ log_search }}"/>
-<select name="log_type">
-<option value="all" {% if log_type == "all" %}selected{% endif %}>همه رویدادها</option>
-<option value="login" {% if log_type == "login" %}selected{% endif %}>فقط ورود</option>
-<option value="logout" {% if log_type == "logout" %}selected{% endif %}>فقط خروج</option>
-</select>
-<button class="btn btn-sm" type="submit">جست‌وجو</button>
-</form>
+                <a href="?range=today#overview"
+                   class="px-4 py-2 rounded-xl text-xs bg-violet/20 text-white">
+                    امروز
+                </a>
 
-<div class="sidebar-box">
-<h4>آخرین رویدادها <span>بازه‌ی انتخابی</span></h4>
-{% for log in login_logs %}
-<div class="log-row">
-<span class="log-icon {% if log.action == 'login' %}is-in{% else %}is-out{% endif %}">{% if log.action == 'login' %}→{% else %}←{% endif %}</span>
-<div class="log-meta"><strong>{% if log.action == 'login' %}ورود موفق{% else %}خروج{% endif %} — {{ log.user.username }}</strong><span>{{ log.ip|default:"—" }}</span></div>
-<time>{{ log.created_at|timesince }} پیش</time>
+                <a href="?range=7d#overview"
+                   class="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:bg-white/10">
+                    ۷ روز اخیر
+                </a>
+
+                <a href="?range=30d#overview"
+                   class="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:bg-white/10">
+                    ۳۰ روز اخیر
+                </a>
+
+            </div>
+
+            <!-- کارت های آماری -->
+            <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+
+                <div class="stat-violet stat-card rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">کل کاربران</div>
+                    <div class="font-mono text-2xl font-black text-white mt-2">
+                        {{ total_users }}
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-3">
+                        {{ new_users_week }} کاربر جدید این هفته
+                    </div>
+                </div>
+
+                <div class="stat-purple stat-card rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">کاربران فعال</div>
+                    <div class="font-mono text-2xl font-black text-violet mt-2">
+                        {{ active_users|add:active_visitors }}
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-3">
+                        اعضا و مهمانان
+                    </div>
+                </div>
+
+                <div class="stat-cyan stat-card rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">بازدید امروز</div>
+                    <div class="font-mono text-2xl font-black text-cyan mt-2">
+                        {{ today_visits }}
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-3">
+                        تعداد بازدیدها
+                    </div>
+                </div>
+
+                <div class="stat-amber stat-card rounded-2xl p-5">
+                    <div class="text-xs text-zinc-400">بازدید بازه انتخابی</div>
+                    <div class="font-mono text-2xl font-black text-amber mt-2">
+                        {{ last_7_days }}
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-3">
+                        آمار بازدید
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- نمودار بازدید -->
+            <div class="glass-panel rounded-3xl p-6 mb-6">
+
+                <h3 class="font-bold text-white mb-5">
+                    بازدید ۷ روز اخیر
+                </h3>
+
+                <div class="mini-chart">
+                    {% for day in visits_last_7_days %}
+                    <div class="chart-col">
+                        <span class="chart-num">{{ day.count }}</span>
+                        <div class="chart-bar"
+                             style="height:{{ day.percentage }}%"></div>
+                        <span class="chart-day">{{ day.label }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-zinc-400 text-sm">داده‌ای موجود نیست.</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <!-- کاربران آنلاین -->
+            <div class="glass-panel rounded-3xl p-6 mb-6">
+
+                <h3 class="font-bold text-white mb-5">
+                    کاربران آنلاین
+                </h3>
+
+                {% for v in active_sessions %}
+                <div class="flex items-center justify-between gap-3 py-3 border-b border-white/[0.05]">
+
+                    <div>
+                        <strong class="text-sm text-white">
+                            {{ v.user.username|default:"مهمان" }}
+                        </strong>
+                        <p class="text-xs text-zinc-400 mt-1">
+                            {{ v.path }}
+                        </p>
+                    </div>
+
+                    <span class="text-xs text-zinc-400">
+                        {{ v.created_at|timesince }} پیش
+                    </span>
+
+                </div>
+                {% empty %}
+                <p class="text-zinc-400 text-sm">کاربری فعال نیست.</p>
+                {% endfor %}
+
+            </div>
+
+            <!-- پربازدیدترین صفحات -->
+            <div class="glass-panel rounded-3xl p-6">
+
+                <h3 class="font-bold text-white mb-5">
+                    پربازدیدترین صفحات
+                </h3>
+
+                {% for p in top_pages %}
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-xs text-zinc-300 flex-1 truncate">
+                        {{ p.path }}
+                    </span>
+
+                    <span class="text-xs text-violet">
+                        {{ p.total }}
+                    </span>
+
+                    <div class="w-1/3 h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full bg-violet rounded-full"
+                             style="width:{{ p.percentage }}%">
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-zinc-400 text-sm">داده‌ای موجود نیست.</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- بازدید و ترافیک -->
+        <section data-dashboard-section="traffic" class="hidden">
+
+            <h2 class="text-2xl font-black text-white mb-6">
+                بازدید و ترافیک سایت
+            </h2>
+
+            <form method="get" action="#traffic"
+                  class="glass-panel rounded-2xl p-4 flex gap-3 mb-5">
+
+                <input type="hidden" name="range" value="{{ selected_range }}">
+
+                <input name="visit_q" type="search"
+                       value="{{ visit_search }}"
+                       placeholder="جست‌وجوی مسیر، IP یا کاربر"
+                       class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm">
+
+                <button class="px-5 rounded-xl bg-violet text-white text-sm">
+                    جست‌وجو
+                </button>
+
+            </form>
+
+            <div class="glass-panel rounded-3xl p-5 overflow-x-auto">
+
+                <table class="w-full text-right text-sm">
+
+                    <thead class="text-zinc-400 border-b border-white/10">
+                        <tr>
+                            <th class="p-3">کاربر</th>
+                            <th class="p-3">مسیر</th>
+                            <th class="p-3">IP</th>
+                            <th class="p-3">زمان</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-white/[0.05]">
+
+                        {% for v in traffic_visits %}
+                        <tr>
+                            <td class="p-3 text-white">
+                                {{ v.user.username|default:"مهمان" }}
+                            </td>
+                            <td class="p-3 text-zinc-300">{{ v.path }}</td>
+                            <td class="p-3 text-zinc-400">{{ v.ip|default:"—" }}</td>
+                            <td class="p-3 text-zinc-400">
+                                {{ v.created_at|timesince }} پیش
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="p-4 text-zinc-400">
+                                داده‌ای موجود نیست.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرورگر و دستگاه -->
+        <section data-dashboard-section="tech" class="hidden">
+
+            <h2 class="text-2xl font-black text-white mb-6">
+                تحلیل فنی کاربران
+            </h2>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+
+                <div class="glass-panel rounded-3xl p-6">
+                    <h3 class="font-bold text-white mb-5">مرورگرها</h3>
+
+                    {% for b in browsers %}
+                    <div class="flex justify-between gap-3 mb-4 text-sm">
+                        <span class="text-zinc-300">{{ b.browser }}</span>
+                        <span class="text-violet">{{ b.percentage }}٪</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-zinc-400 text-sm">داده‌ای نیست.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6">
+                    <h3 class="font-bold text-white mb-5">سیستم‌عامل‌ها</h3>
+
+                    {% for o in operating_systems %}
+                    <div class="flex justify-between gap-3 mb-4 text-sm">
+                        <span class="text-zinc-300">{{ o.os }}</span>
+                        <span class="text-cyan">{{ o.percentage }}٪</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-zinc-400 text-sm">داده‌ای نیست.</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 mt-5">
+                <h3 class="font-bold text-white mb-5">دستگاه‌ها</h3>
+
+                {% for d in devices %}
+                <div class="flex justify-between gap-3 mb-4 text-sm">
+                    <span class="text-zinc-300">{{ d.device }}</span>
+                    <span class="text-amber">{{ d.percentage }}٪</span>
+                </div>
+                {% empty %}
+                <p class="text-zinc-400 text-sm">داده‌ای نیست.</p>
+                {% endfor %}
+            </div>
+
+        </section>
+
+
+        <!-- کاربران -->
+        <section data-dashboard-section="users" class="hidden">
+
+            <h2 class="text-2xl font-black text-white mb-6">
+                مدیریت کاربران
+            </h2>
+
+            <div class="grid grid-cols-3 gap-3 mb-5">
+
+                <div class="stat-violet stat-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">کل کاربران</span>
+                    <div class="text-xl font-black text-white mt-2">
+                        {{ total_users }}
+                    </div>
+                </div>
+
+                <div class="stat-cyan stat-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">فعال</span>
+                    <div class="text-xl font-black text-cyan mt-2">
+                        {{ active_users }}
+                    </div>
+                </div>
+
+                <div class="stat-amber stat-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">جدید</span>
+                    <div class="text-xl font-black text-amber mt-2">
+                        {{ new_users_week }}
+                    </div>
+                </div>
+
+            </div>
+
+            <form method="get" action="#users"
+                  class="glass-panel rounded-2xl p-4 flex gap-3 mb-5">
+
+                <input type="hidden" name="range" value="{{ selected_range }}">
+
+                <input name="user_q" type="search"
+                       value="{{ user_search }}"
+                       placeholder="جست‌وجوی نام کاربری یا ایمیل"
+                       class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm">
+
+                <button class="px-5 rounded-xl bg-violet text-white text-sm">
+                    جست‌وجو
+                </button>
+
+            </form>
+
+            <div class="glass-panel rounded-3xl p-5 overflow-x-auto">
+
+                <table class="w-full text-right text-sm">
+                    <thead class="text-zinc-400 border-b border-white/10">
+                        <tr>
+                            <th class="p-3">نام کاربری</th>
+                            <th class="p-3">ایمیل</th>
+                            <th class="p-3">تاریخ عضویت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-white/[0.05]">
+                        {% for u in users_page %}
+                        <tr>
+                            <td class="p-3 text-white font-bold">{{ u.username }}</td>
+                            <td class="p-3 text-zinc-300">{{ u.email|default:"—" }}</td>
+                            <td class="p-3 text-zinc-400">{{ u.date_joined|date:"Y/m/d" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="p-4 text-zinc-400">
+                                کاربری پیدا نشد.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- لاگ ورود و خروج -->
+        <section data-dashboard-section="logs" class="hidden">
+
+            <h2 class="text-2xl font-black text-white mb-6">
+                لاگ ورود و خروج
+            </h2>
+
+            <form method="get" action="#logs"
+                  class="glass-panel rounded-2xl p-4 flex flex-wrap gap-3 mb-5">
+
+                <input type="hidden" name="range" value="{{ selected_range }}">
+
+                <input name="log_q" type="search"
+                       value="{{ log_search }}"
+                       placeholder="جست‌وجوی کاربر یا IP"
+                       class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm">
+
+                <select name="log_type"
+                        class="px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm">
+
+                    <option value="all" {% if log_type == "all" %}selected{% endif %}>
+                        همه رویدادها
+                    </option>
+
+                    <option value="login" {% if log_type == "login" %}selected{% endif %}>
+                        ورود
+                    </option>
+
+                    <option value="logout" {% if log_type == "logout" %}selected{% endif %}>
+                        خروج
+                    </option>
+
+                </select>
+
+                <button class="px-5 rounded-xl bg-violet text-white text-sm">
+                    جست‌وجو
+                </button>
+
+            </form>
+
+            <div class="glass-panel rounded-3xl p-5">
+
+                {% for log in login_logs %}
+
+                <div class="flex items-center justify-between gap-3 py-4 border-b border-white/[0.05]">
+
+                    <div>
+                        <strong class="text-white text-sm">
+                            {% if log.action == 'login' %}
+                                ورود موفق
+                            {% else %}
+                                خروج
+                            {% endif %}
+                            — {{ log.user.username }}
+                        </strong>
+
+                        <p class="text-xs text-zinc-400 mt-2">
+                            IP: {{ log.ip|default:"—" }}
+                        </p>
+                    </div>
+
+                    <span class="text-xs text-zinc-400">
+                        {{ log.created_at|timesince }} پیش
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <p class="text-zinc-400 text-sm">
+                    رویدادی ثبت نشده است.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
 </div>
-{% empty %}
-<p class="admin-empty">رویدادی توی این بازه نیست.</p>
-{% endfor %}
-</div>
-{% if login_logs.paginator.num_pages > 1 %}
-<div class="pagination">
-{% if login_logs.has_previous %}<a href="?range={{ selected_range }}&log_q={{ log_search|urlencode }}&log_type={{ log_type }}&lpage={{ login_logs.previous_page_number }}#logs">« قبلی</a>{% endif %}
-<span>صفحه {{ login_logs.number }} از {{ login_logs.paginator.num_pages }}</span>
-{% if login_logs.has_next %}<a href="?range={{ selected_range }}&log_q={{ log_search|urlencode }}&log_type={{ log_type }}&lpage={{ login_logs.next_page_number }}#logs">بعدی »</a>{% endif %}
-</div>
-{% endif %}
-</section>
 
 </main>
-</div>
 
-<script src="{% static '/js/main.js' %}"></script>
-<style>.pagination{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;}.pagination a{color:var(--gold,#c9a24b);}</style>
-</body>
-</html>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/admin-dashboard.js' %}"></script>
+{% endblock %}
+```
