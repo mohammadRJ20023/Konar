@@ -155,12 +155,23 @@ class UserDashboardForm(forms.ModelForm):
         
         widgets = {
             'first_name': forms.TextInput(attrs={
-                'class': 'form-control',
+                'class': "w-full px-4 py-3 rounded-xl "
+                "bg-[#0d0b18] border border-white/10 "
+                "text-white text-sm "
+                "placeholder:text-zinc-500 "
+                "focus:border-violet-500 "
+                "focus:outline-none transition",
                 'placeholder': 'نام و نام خانوادگی'
             }),
 
             'email': forms.EmailInput(attrs={
-                'class': 'form-control',
+                'class': "w-full px-4 py-3 rounded-xl "
+                "bg-[#0d0b18] border border-white/10 "
+                "text-white text-sm "
+                "placeholder:text-zinc-500 "
+                "focus:border-violet-500 "
+                "focus:outline-none transition",
+                                
                 'placeholder': 'ایمیل'
             }),
         }
@@ -179,7 +190,12 @@ class ProfileDashboardForm(forms.ModelForm):
             }),
 
             'phone_number': forms.TextInput(attrs={
-                'class': 'form-control',
+                'class': "w-full px-4 py-3 rounded-xl "
+                "bg-[#0d0b18] border border-white/10 "
+                "text-white text-sm "
+                "placeholder:text-zinc-500 "
+                "focus:border-violet-500 "
+                "focus:outline-none transition",
                 'placeholder': 'شماره تلفن'
             }),
         }

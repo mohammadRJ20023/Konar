@@ -2,208 +2,258 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}پنل کاربری | کنار — KONAR MUSIC{% endblock %}
+
 {% block content %}
 
-<div class="dashboard-wrap">
+<main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
 
-    <!-- سایدبار داشبورد -->
-    <aside class="dashboard-sidebar">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 py-4">
 
-        <div class="user-mini">
+        <!-- سایدبار -->
+        <aside class="lg:col-span-3 glass-panel rounded-3xl p-5 space-y-3 h-fit">
 
-            {% if user.profile.avatar %}
-                <img src="{{ user.profile.avatar.url }}" alt="تصویر پروفایل">
-            {% else %}
-                <img src="{% static 'images/avatar-01.svg' %}" alt="تصویر پیش‌فرض">
-            {% endif %}
+            <div class="flex items-center gap-3 pb-4 border-b border-white/[0.07]">
 
-            <div>
-                <h5>{{ user.username }}</h5>
-                <span>{{ user.date_joined|date:"Y/m/d" }}</span>
-            </div>
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}"
+                         class="w-12 h-12 rounded-full object-cover"
+                         alt="تصویر پروفایل">
+                {% else %}
+                    <img src="{% static 'images/avatar-01.svg' %}"
+                         class="w-12 h-12 rounded-full object-cover"
+                         alt="تصویر پروفایل">
+                {% endif %}
 
-        </div>
-
-        <nav class="dash-nav">
-
-            <a href="#profile" data-dashboard-target="profile" class="is-active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4"/>
-                    <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
-                </svg>
-                پروفایل من
-            </a>
-
-            <a href="#settings" data-dashboard-target="settings">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3.2"/>
-                    <path d="M19.4 13.6a7.9 7.9 0 0 0 0-3.2l2-1.5-2-3.4-2.3.9a7.7 7.7 0 0 0-2.8-1.6L14 2h-4l-.3 2.8a7.7 7.7 0 0 0-2.8 1.6l-2.3-.9-2 3.4 2 1.5a7.9 7.9 0 0 0 0 3.2l-2 1.5 2 3.4 2.3-.9c.8.7 1.8 1.3 2.8 1.6L10 22h4l.3-2.8c1-.3 2-.9 2.8-1.6l2.3.9 2-3.4-2-1.5z"/>
-                </svg>
-                تنظیمات حساب
-            </a>
-
-            <a href="{% url 'accounts:logout' %}" style="color:var(--danger);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                    <line x1="10" y1="12" x2="3" y2="12"/>
-                    <path d="M6 8l-4 4 4 4"/>
-                </svg>
-                خروج از حساب
-            </a>
-
-        </nav>
-
-    </aside>
-
-
-    <!-- محتوای اصلی داشبورد -->
-    <main class="dashboard-main">
-
-        <!-- پروفایل من -->
-        <section data-dashboard-section="profile" class="dashboard-section is-active">
-
-            <div class="dash-header">
-                <div>
-                    <span class="eyebrow">حساب کاربری</span>
-                    <h1>پروفایل من</h1>
+                <div class="min-w-0">
+                    <h3 class="font-bold text-white truncate">
+                        {{ user.get_full_name|default:user.username }}
+                    </h3>
+                    <span class="text-xs text-zinc-400">
+                        عضو کنار از {{ user.date_joined|date:"Y/m/d" }}
+                    </span>
                 </div>
+
             </div>
 
-            <div class="sidebar-box dashboard-form-card">
+            <div class="font-bold text-white py-2">
+                پنل کاربری کنار
+            </div>
 
-                <form method="POST" enctype="multipart/form-data">
-                    {% csrf_token %}
+            <nav class="space-y-2">
 
-                    <div class="profile-head">
+                <a href="#profile"
+                   data-dashboard-target="profile"
+                   class="block px-4 py-3 rounded-xl bg-violet/20 text-white text-sm transition">
+                    پروفایل من
+                </a>
 
-                        {% if user.profile.avatar %}
-                            <img src="{{ user.profile.avatar.url }}" alt="تصویر پروفایل">
-                        {% else %}
-                            <img src="{% static 'images/avatar-01.svg' %}" alt="تصویر پروفایل">
-                        {% endif %}
+                <a href="#settings"
+                   data-dashboard-target="settings"
+                   class="block px-4 py-3 rounded-xl text-zinc-400 hover:bg-white/[0.05] hover:text-white text-sm transition">
+                    تنظیمات حساب
+                </a>
+
+                <a href="{% url 'accounts:logout' %}"
+                   class="block px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 text-sm transition">
+                    خروج از حساب
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- محتوای اصلی -->
+        <div class="lg:col-span-9 space-y-6">
+
+            <!-- پروفایل -->
+            <section data-dashboard-section="profile" class="space-y-6">
+
+                <div class="glass-panel rounded-3xl p-6 reveal">
+
+                    <div class="mb-6">
+                        <span class="text-xs text-violet-400">حساب کاربری</span>
+                        <h2 class="text-2xl font-black text-white mt-2">
+                            پروفایل من
+                        </h2>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data"
+                          class="space-y-6">
+
+                        {% csrf_token %}
+
+                        <!-- تصویر پروفایل -->
+                        <div class="flex items-center gap-5 pb-5 border-b border-white/[0.07]">
+
+                            {% if user.profile.avatar %}
+                                <img src="{{ user.profile.avatar.url }}"
+                                     class="w-20 h-20 rounded-2xl object-cover"
+                                     alt="تصویر پروفایل">
+                            {% else %}
+                                <img src="{% static 'images/avatar-01.svg' %}"
+                                     class="w-20 h-20 rounded-2xl object-cover"
+                                     alt="تصویر پروفایل">
+                            {% endif %}
+
+                            <div>
+                                <h3 class="text-white font-bold mb-2">
+                                    {{ user.get_full_name|default:user.username }}
+                                </h3>
+
+                                <label for="{{ profile_form.avatar.id_for_label }}"
+                                       class="inline-block px-4 py-2 rounded-xl bg-violet/20 text-violet-300 text-xs cursor-pointer hover:bg-violet/30 transition">
+                                    تغییر تصویر پروفایل
+                                </label>
+
+                                <div class="hidden">
+                                    {{ profile_form.avatar }}
+                                </div>
+
+                                {% for error in profile_form.avatar.errors %}
+                                    <p class="text-red-400 text-xs mt-2">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+
+                        <!-- اطلاعات کاربر -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">
+                                    نام
+                                </label>
+                                {{ user_form.first_name }}
+
+                                {% for error in user_form.first_name.errors %}
+                                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">
+                                    ایمیل
+                                </label>
+                                {{ user_form.email }}
+
+                                {% for error in user_form.email.errors %}
+                                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">
+                                    شماره تلفن
+                                </label>
+                                {{ profile_form.phone_number }}
+
+                                {% for error in profile_form.phone_number.errors %}
+                                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                        </div>
 
                         <div>
-                            <h3>{{ user.get_full_name|default:user.username }}</h3>
-                            <p class="text-muted">عضو کنار</p>
-
-                            <label for="{{ profile_form.avatar.id_for_label }}">
-                                تغییر تصویر پروفایل
+                            <label class="block text-sm text-zinc-400 mb-2">
+                                درباره من
                             </label>
 
-                            {{ profile_form.avatar }}
+                            {{ profile_form.bio }}
 
-                            {% for error in profile_form.avatar.errors %}
-                                <small class="form-error">{{ error }}</small>
+                            {% for error in profile_form.bio.errors %}
+                                <p class="text-red-400 text-xs mt-1">{{ error }}</p>
                             {% endfor %}
                         </div>
 
+                        <button type="submit"
+                                class="px-6 py-3 rounded-xl bg-violet text-white font-bold text-sm hover:opacity-90 transition">
+                            ذخیره تغییرات
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- تنظیمات حساب -->
+            <section data-dashboard-section="settings"
+                     class="space-y-6 hidden">
+
+                <div class="glass-panel rounded-3xl p-6 reveal">
+
+                    <div class="mb-6">
+                        <span class="text-xs text-violet-400">حساب کاربری</span>
+                        <h2 class="text-2xl font-black text-white mt-2">
+                            تنظیمات حساب
+                        </h2>
                     </div>
 
-                    <div class="grid-2">
+                    <div class="space-y-5">
 
-                        <div class="field">
-                            <label for="{{ user_form.first_name.id_for_label }}">
-                                نام
-                            </label>
-
-                            {{ user_form.first_name }}
-
-                            {{ user_form.first_name.errors }}
-                        </div>
-
-                        <div class="field">
-                            <label for="{{ user_form.email.id_for_label }}">
-                                ایمیل
-                            </label>
-
-                            {{ user_form.email }}
-
-                            {{ user_form.email.errors }}
-                        </div>
-
-                        <div class="field">
-                            <label for="{{ profile_form.phone_number.id_for_label }}">
-                                شماره تلفن
-                            </label>
-
-                            {{ profile_form.phone_number }}
-
-                            {{ profile_form.phone_number.errors }}
-                        </div>
-
-                    </div>
-
-                    <div class="field">
-                        <label for="{{ profile_form.bio.id_for_label }}">
-                            درباره من
+                        <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03]">
+                            <span>
+                                <strong class="block text-white text-sm">
+                                    اعلان‌های کنار
+                                </strong>
+                                <small class="text-zinc-400 text-xs">
+                                    خبر انتشار آهنگ‌های هنرمندان موردعلاقه
+                                </small>
+                            </span>
+                            <input type="checkbox" checked
+                                   class="accent-violet w-4 h-4">
                         </label>
 
-                        {{ profile_form.bio }}
+                        <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03]">
+                            <span>
+                                <strong class="block text-white text-sm">
+                                    پخش خودکار
+                                </strong>
+                                <small class="text-zinc-400 text-xs">
+                                    پس از پایان آهنگ، ترک بعدی پخش شود
+                                </small>
+                            </span>
+                            <input type="checkbox" checked
+                                   class="accent-violet w-4 h-4">
+                        </label>
 
-                        {{ profile_form.bio.errors }}
+                        <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03]">
+                            <span>
+                                <strong class="block text-white text-sm">
+                                    کیفیت دانلود
+                                </strong>
+                                <small class="text-zinc-400 text-xs">
+                                    کیفیت پیش‌فرض دریافت آهنگ‌ها
+                                </small>
+                            </span>
+
+                            <select class="bg-obsidian border border-white/[0.08] text-white rounded-xl px-3 py-2 text-sm">
+                                <option>۳۲۰kbps</option>
+                                <option>FLAC</option>
+                                <option>۱۲۸kbps</option>
+                            </select>
+                        </div>
+
                     </div>
 
-                    <button class="btn btn-primary btn-sm" type="submit">
-                        ذخیره تغییرات
-                    </button>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
-        <!-- تنظیمات حساب -->
-        <section data-dashboard-section="settings" class="dashboard-section">
-
-            <div class="dash-header">
-                <div>
-                    <span class="eyebrow">حساب کاربری</span>
-                    <h1>تنظیمات حساب</h1>
                 </div>
-            </div>
 
-            <div class="sidebar-box">
+            </section>
 
-                <label class="setting-row">
-                    <span>
-                        <strong>اعلان‌های کنار</strong>
-                        <small>خبر انتشار آهنگ‌های هنرمندان موردعلاقه</small>
-                    </span>
-                    <input type="checkbox" checked>
-                </label>
+        </div>
 
-                <label class="setting-row">
-                    <span>
-                        <strong>پخش خودکار</strong>
-                        <small>پس از پایان آهنگ، ترک بعدی پخش شود</small>
-                    </span>
-                    <input type="checkbox" checked>
-                </label>
+    </div>
 
-                <label class="setting-row">
-                    <span>
-                        <strong>کیفیت دانلود</strong>
-                        <small>کیفیت پیش‌فرض دریافت آهنگ‌ها</small>
-                    </span>
 
-                    <select>
-                        <option>۳۲۰kbps</option>
-                        <option>FLAC</option>
-                        <option>۱۲۸kbps</option>
-                    </select>
-                </label>
 
-            </div>
+</main>
 
-        </section>
 
-    </main>
-
-</div>
+<!-- مدیریت تب‌های داشبورد -->
 
 {% endblock %}

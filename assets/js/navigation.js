@@ -49,3 +49,45 @@ document.addEventListener('DOMContentLoaded', () => {
     f.reset();
 }));
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tabs = document.querySelectorAll("[data-dashboard-target]");
+    const sections = document.querySelectorAll("[data-dashboard-section]");
+
+    function activateTab(tabName) {
+
+        tabs.forEach(tab => {
+            const active = tab.dataset.dashboardTarget === tabName;
+
+            tab.classList.toggle("bg-violet/20", active);
+            tab.classList.toggle("text-white", active);
+            tab.classList.toggle("text-zinc-400", !active);
+        });
+
+        sections.forEach(section => {
+            const active = section.dataset.dashboardSection === tabName;
+
+            section.classList.toggle("hidden", !active);
+        });
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const target = this.dataset.dashboardTarget;
+
+            activateTab(target);
+
+            history.replaceState(null, "", "#" + target);
+        });
+    });
+
+    const initialTab = window.location.hash === "#settings"
+        ? "settings"
+        : "profile";
+
+    activateTab(initialTab);
+
+});

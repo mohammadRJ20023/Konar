@@ -22,7 +22,7 @@
                 <a href="{% url 'music:album_list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">آلبوم‌ها</a>
                 <a href="{% url 'music:artist_list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">هنرمندان</a>
                 <a href="{% url 'blog:list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">مجله کنار</a>
-                <a href="dashboard.html" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">پنل کاربری</a>
+                <a href="{% url 'accounts:user_dashboard' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">پنل کاربری</a>
             </div>
 
             <div class="flex items-center gap-2.5">

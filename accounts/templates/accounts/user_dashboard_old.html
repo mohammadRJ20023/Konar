@@ -1,0 +1,209 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="dashboard-wrap">
+
+    <!-- سایدبار داشبورد -->
+    <aside class="dashboard-sidebar">
+
+        <div class="user-mini">
+
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="تصویر پروفایل">
+            {% else %}
+                <img src="{% static 'images/avatar-01.svg' %}" alt="تصویر پیش‌فرض">
+            {% endif %}
+
+            <div>
+                <h5>{{ user.username }}</h5>
+                <span>{{ user.date_joined|date:"Y/m/d" }}</span>
+            </div>
+
+        </div>
+
+        <nav class="dash-nav">
+
+            <a href="#profile" data-dashboard-target="profile" class="is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                </svg>
+                پروفایل من
+            </a>
+
+            <a href="#settings" data-dashboard-target="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3.2"/>
+                    <path d="M19.4 13.6a7.9 7.9 0 0 0 0-3.2l2-1.5-2-3.4-2.3.9a7.7 7.7 0 0 0-2.8-1.6L14 2h-4l-.3 2.8a7.7 7.7 0 0 0-2.8 1.6l-2.3-.9-2 3.4 2 1.5a7.9 7.9 0 0 0 0 3.2l-2 1.5 2 3.4 2.3-.9c.8.7 1.8 1.3 2.8 1.6L10 22h4l.3-2.8c1-.3 2-.9 2.8-1.6l2.3.9 2-3.4-2-1.5z"/>
+                </svg>
+                تنظیمات حساب
+            </a>
+
+            <a href="{% url 'accounts:logout' %}" style="color:var(--danger);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <line x1="10" y1="12" x2="3" y2="12"/>
+                    <path d="M6 8l-4 4 4 4"/>
+                </svg>
+                خروج از حساب
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- محتوای اصلی داشبورد -->
+    <main class="dashboard-main">
+
+        <!-- پروفایل من -->
+        <section data-dashboard-section="profile" class="dashboard-section is-active">
+
+            <div class="dash-header">
+                <div>
+                    <span class="eyebrow">حساب کاربری</span>
+                    <h1>پروفایل من</h1>
+                </div>
+            </div>
+
+            <div class="sidebar-box dashboard-form-card">
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="profile-head">
+
+                        {% if user.profile.avatar %}
+                            <img src="{{ user.profile.avatar.url }}" alt="تصویر پروفایل">
+                        {% else %}
+                            <img src="{% static 'images/avatar-01.svg' %}" alt="تصویر پروفایل">
+                        {% endif %}
+
+                        <div>
+                            <h3>{{ user.get_full_name|default:user.username }}</h3>
+                            <p class="text-muted">عضو کنار</p>
+
+                            <label for="{{ profile_form.avatar.id_for_label }}">
+                                تغییر تصویر پروفایل
+                            </label>
+
+                            {{ profile_form.avatar }}
+
+                            {% for error in profile_form.avatar.errors %}
+                                <small class="form-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="field">
+                            <label for="{{ user_form.first_name.id_for_label }}">
+                                نام
+                            </label>
+
+                            {{ user_form.first_name }}
+
+                            {{ user_form.first_name.errors }}
+                        </div>
+
+                        <div class="field">
+                            <label for="{{ user_form.email.id_for_label }}">
+                                ایمیل
+                            </label>
+
+                            {{ user_form.email }}
+
+                            {{ user_form.email.errors }}
+                        </div>
+
+                        <div class="field">
+                            <label for="{{ profile_form.phone_number.id_for_label }}">
+                                شماره تلفن
+                            </label>
+
+                            {{ profile_form.phone_number }}
+
+                            {{ profile_form.phone_number.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ profile_form.bio.id_for_label }}">
+                            درباره من
+                        </label>
+
+                        {{ profile_form.bio }}
+
+                        {{ profile_form.bio.errors }}
+                    </div>
+
+                    <button class="btn btn-primary btn-sm" type="submit">
+                        ذخیره تغییرات
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- تنظیمات حساب -->
+        <section data-dashboard-section="settings" class="dashboard-section">
+
+            <div class="dash-header">
+                <div>
+                    <span class="eyebrow">حساب کاربری</span>
+                    <h1>تنظیمات حساب</h1>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+
+                <label class="setting-row">
+                    <span>
+                        <strong>اعلان‌های کنار</strong>
+                        <small>خبر انتشار آهنگ‌های هنرمندان موردعلاقه</small>
+                    </span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="setting-row">
+                    <span>
+                        <strong>پخش خودکار</strong>
+                        <small>پس از پایان آهنگ، ترک بعدی پخش شود</small>
+                    </span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="setting-row">
+                    <span>
+                        <strong>کیفیت دانلود</strong>
+                        <small>کیفیت پیش‌فرض دریافت آهنگ‌ها</small>
+                    </span>
+
+                    <select>
+                        <option>۳۲۰kbps</option>
+                        <option>FLAC</option>
+                        <option>۱۲۸kbps</option>
+                    </select>
+                </label>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
