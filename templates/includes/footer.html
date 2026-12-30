@@ -24,18 +24,12 @@
         </nav>
     <nav aria-label="ژانرها"><h3 class="font-bold text-white mb-3">ژانرها</h3>
     <ul class="space-y-2">
+        {% for genre in genres %}
         <li>
-            <a href="songs.html?genre=ambient" class="hover:text-white transition">آمبینت</a>
-            </li>
-        <li>
-            <a href="songs.html?genre=electronic" class="hover:text-white transition">الکترونیک</a>
-            </li>
-        <li>
-            <a href="songs.html?genre=alternative" class="hover:text-white transition">آلترناتیو</a>
-            </li>
-        <li>
-            <a href="songs.html?genre=fusion" class="hover:text-white transition">تلفیقی</a>
-            </li>
+            <a href="{% url 'music:genre_tracks' genre.slug %}" class="hover:text-white transition">{{ genre.name }}</a>
+        </li>
+        {% endfor %}
+        
         </ul>
     </nav>
 <nav aria-label="حساب شما">
