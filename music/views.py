@@ -182,43 +182,35 @@ class Album_List_View(ListView):
  
  
 
-@login_required
 def Like_View(request, model_name, pk):
+    """Return or toggle the authenticated user's like for a track/article."""
+    if request.method not in ("GET", "POST"):
+        return JsonResponse({"error": "متد نامعتبر است."}, status=405)
 
-    models = {
-        'track': Track,
-        'article': Article,
-    }
-
+    models = {"track": Track, "article": Article}
     model = models.get(model_name)
+    if model is None:
+        return JsonResponse({"error": "نوع محتوا معتبر نیست."}, status=400)
+
     obj = get_object_or_404(model, pk=pk)
     content_type = ContentType.objects.get_for_model(model)
+    if request.method == "POST" and not request.user.is_authenticated:
+        return JsonResponse({"error": "برای پسندیدن وارد حساب کاربری شوید."}, status=401)
 
+    filters = {"content_type": content_type, "object_id": obj.pk}
+    if request.user.is_authenticated:
+        filters["user"] = request.user
 
-    if request.method == 'GET':
-        liked = Like.objects.filter(
-            content_type=content_type,
-            object_id=obj.id,
-            user=request.user
-        ).exists()
-
-
-    else:
-        try:
-            like = Like.objects.get(
-                content_type=content_type,
-                object_id=obj.id,
-                user=request.user
-            )
-            like.delete()
+    if request.method == "POST":
+        existing = Like.objects.filter(**filters).first()
+        if existing:
+            existing.delete()
             liked = False
-        except:
-            Like.objects.create(
-                content_type=content_type,
-                object_id=obj.id,
-                user=request.user
-            )
+        else:
+            Like.objects.create(**filters)
             liked = True
+    else:
+        liked = request.user.is_authenticated and Like.objects.filter(**filters).exists()
 
-    count = Like.objects.filter(content_type=content_type, object_id=obj.id).count()
-    return JsonResponse({'liked': liked, 'count': count})  
+    count = Like.objects.filter(content_type=content_type, object_id=obj.pk).count()
+    return JsonResponse({"liked": liked, "count": count})

@@ -20,6 +20,36 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.konarCopyText = copyText;
 
+    const downloadFile = (url, title) => {
+        const ext = url.split('?')[0].match(/\.[a-z0-9]+$/i)?.[0] || '';
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = title ? title + ext : '';
+        document.body.append(a);
+        a.click();
+        a.remove();
+    };
+
+    // Album page: play all (the player moves on to the next track by itself)
+    document.getElementById('alPlay')?.addEventListener('click', () => {
+        const first = [...document.querySelectorAll('#alTracks [data-play-track]')].find(b => b.dataset.src);
+        if (first) first.click();
+        else window.showToast('آهنگی برای پخش نیست');
+    });
+
+    // Album page: download all, one file after another
+    const downloadAll = document.getElementById('alDownload');
+    downloadAll?.addEventListener('click', () => {
+        const files = [...document.querySelectorAll('#alTracks [data-download]')].filter(b => b.dataset.download);
+        if (!files.length) return window.showToast('فایل‌های این آلبوم هنوز بارگذاری نشده‌اند');
+        downloadAll.disabled = true;
+        window.showToast('دانلود همه‌ی آهنگ‌ها شروع شد');
+        files.forEach((b, n) => setTimeout(() => {
+            downloadFile(b.dataset.download, b.dataset.title);
+            if (n === files.length - 1) downloadAll.disabled = false;
+        }, n * 800));
+    });
+
     document.addEventListener('click', async (e) => {
         const play = e.target.closest('[data-play-track]');
         if (play) {
@@ -32,12 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const d = e.target.closest('[data-download]');
         if (d) {
             if (!d.dataset.download) return window.showToast('فایل این آهنگ هنوز بارگذاری نشده است');
-            const a = document.createElement('a');
-            a.href = d.dataset.download;
-            a.download = d.dataset.title || '';
-            document.body.append(a);
-            a.click();
-            a.remove();
+            downloadFile(d.dataset.download, d.dataset.title);
             window.showToast('دانلود شروع شد');
         }
 

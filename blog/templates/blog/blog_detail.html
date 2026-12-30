@@ -1,6 +1,9 @@
 {% extends "base.html" %}
+{% load likes %}
 
 {% block title %}مقاله | کنار — KONAR MUSIC{% endblock %}
+
+{% block meta %}{% include "includes/og.html" with title=article.title description=article.body image=article.image type="article" %}{% endblock %}
 
 {% block content %}
     
@@ -19,10 +22,11 @@
     <!-- Article Action Bar: Like, Share, Comments -->
     <div class="glass-panel rounded-2xl p-4 mt-5 flex flex-wrap items-center justify-between gap-3 border border-white/[0.08]">
         <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" data-like-btn data-post-id="vinyl-revival" data-count="142" class="btn-like inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-medium text-zinc-200 hover:text-white">
+            {% like_state article as like %}
+            <button type="button" data-like-url="{{ like.url }}" aria-pressed="{{ like.liked|yesno:'true,false' }}" class="btn-like {% if like.liked %}is-liked {% endif %}inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-medium text-zinc-200 hover:text-white">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 <span>پسندیدن</span>
-                <span data-like-count class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/[0.06]">۱۴۲</span>
+                <span data-like-count class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/[0.06]">{{ like.count }}</span>
             </button>
 
             <a href="#blogComments" class="btn-fx inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-medium text-zinc-200 hover:text-white">
@@ -32,27 +36,8 @@
             </a>
         </div>
 
-        <div class="relative" data-share-wrapper>
-            <button type="button" data-share-btn data-share-menu="articleShareMenu" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet/20 border border-violet/40 text-sm font-bold text-white hover:bg-violet">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-                <span>اشتراک‌گذاری</span>
-            </button>
-            <div id="articleShareMenu" class="share-menu hidden absolute left-0 mt-2 w-48 glass-panel rounded-2xl p-2 border border-white/[0.12] shadow-2xl z-30 space-y-1 text-xs">
-                <button type="button" data-share-copy class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] text-right">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>کپی لینک مقاله</span>
-                </button>
-                <a data-share-platform="telegram" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
-                    <span>تلگرام</span>
-                </a>
-                <a data-share-platform="whatsapp" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
-                    <span>واتساپ</span>
-                </a>
-                <a data-share-platform="x" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-zinc-200 hover:text-white hover:bg-white/[0.06] transition">
-                    <span>ایکس (توییتر)</span>
-                </a>
-            </div>
-        </div>
+        {% url 'blog:detail' article.slug as share_url %}
+{% include "includes/share.html" with url=share_url title=article.title %}
     </div>
 </article>
 
@@ -114,8 +99,9 @@
 
                     </div>
 
-                    <button type="button"
-                            class="btn-like inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400 hover:text-white transition">
+                    {% like_state comment as like %}
+                    <button type="button" data-like-url="{{ like.url }}" aria-pressed="{{ like.liked|yesno:'true,false' }}"
+                            class="btn-like {% if like.liked %}is-liked {% endif %}inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400 hover:text-white transition">
 
                         <svg width="13" height="13" viewBox="0 0 24 24"
                              fill="none" stroke="currentColor"
@@ -124,7 +110,7 @@
                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                         </svg>
 
-                        <span data-like-count>0</span>
+                        <span data-like-count>{{ like.count }}</span>
                     </button>
 
                 </div>

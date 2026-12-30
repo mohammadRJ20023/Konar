@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-play-track]').forEach(el => {
         const { title, artist = '', src = '' } = el.dataset;
         const cover = el.dataset.cover || (el.closest('tr') || el).querySelector('img')?.getAttribute('src') || '';
-        if (title && !queue.some(t => t.title === title && t.artist === artist)) queue.push({ title, artist, src, cover });
+        if (title && !queue.some(t => t.title === title && t.artist === artist && t.src === src)) queue.push({ title, artist, src, cover });
     });
 
     if (queueList) {
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     audio.addEventListener('ended', () => {
         const i = queue.findIndex(t => new URL(t.src, location.href).href === audio.src);
-        queueList?.querySelectorAll('[data-play-track]')[i + 1]?.click();
+        if (i >= 0) queueList?.querySelectorAll('[data-play-track]')[i + 1]?.click();
     });
 
     progressEl?.addEventListener('input', () => {

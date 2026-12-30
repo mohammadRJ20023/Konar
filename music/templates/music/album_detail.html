@@ -4,6 +4,8 @@
  
 {% block title %}آلبوم | کنار — KONAR MUSIC{% endblock %}
  
+{% block meta %}{% include "includes/og.html" with title=album.title description=album.bio image=album.cover type="music.album" %}{% endblock %}
+
 {% block content %}
  
 <main class="relative z-10 pt-28 pb-16 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
@@ -32,7 +34,6 @@
           id="alPlay"
           type="button"
           class="px-7 py-3 rounded-2xl bg-gradient-to-l from-violet to-cyan text-white font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-violet/25 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition duration-300"
-          data-play-track data-title="{{ album.title }}" data-artist="{{ akbum.artist.name }}" data-src="" data-cover=""
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
           <span>پخش آلبوم</span>
@@ -46,6 +47,8 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
           <span>دانلود همه</span>
         </button>
+{% url 'music:album_detail' album.slug as share_url %}
+{% include "includes/share.html" with url=share_url title=album.title %}
       </div>
     </div>
   </div>
@@ -102,7 +105,7 @@
       <button type="button" class="flex-1 flex items-center gap-4 text-right p-1.5 rounded-xl" data-play-track data-title="{{ track.title }}" data-artist="{{ track.artist.name }}" data-src="{{ track.audio_file.url }}" data-cover="{{ track.cover.url }}">
         <img src="{{ album.cover.url }}" alt="" class="w-11 h-11 rounded-lg">
         <b class="flex-1 text-sm text-white">{{ track.title }}</b>
-        <span class="font-mono text-xs text-zinc-500">{{ track.duration_display }}<span>
+        <span class="font-mono text-xs text-zinc-500">{{ track.duration_display }}</span>
       </button>
       <button type="button" class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet flex items-center justify-center shrink-0" data-src="{{ track.audio_file.url }}" data-download="{{ track.audio_file.url }}" data-title="{{ track.title }}" aria-label="{{ track.title }}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

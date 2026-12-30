@@ -1,7 +1,10 @@
 {% extends "base.html" %}
+{% load likes %}
 {% load static %}
 
 {% block title %} جزئیات ترک | کنار — KONAR MUSIC {% endblock %}
+
+{% block meta %}{% include "includes/og.html" with title=track.title description=track.artist.name image=track.cover type="music.song" %}{% endblock %}
 
 {% block content %}
     <main class="relative z-10 pt-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
@@ -23,14 +26,18 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                 <span>پخش ترک</span>
             </button>
-            <button type="button" class="px-6 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white text-sm inline-flex items-center gap-2" data-toggle-label data-on="پسندیده شد">
+            {% like_state track as like %}
+            <button type="button" class="btn-like {% if like.liked %}is-liked {% endif %}px-6 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white text-sm inline-flex items-center gap-2" data-like-url="{{ like.url }}" aria-pressed="{{ like.liked|yesno:'true,false' }}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                <span data-label-text>پسندیدن</span>
+                <span>پسندیدن</span>
+                <span data-like-count class="font-mono text-xs">{{ like.count }}</span>
             </button>
             <button type="button" class="px-6 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white text-sm inline-flex items-center gap-2" data-src="{{ track.audio_file.url }}" data-download="{{ track.audio_file.url }}" data-title="{{ track.title }}" aria-label="{{ track.artist.name }}" title="دانلود">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
                 <span>دانلود آهنگ</span>
             </button>
+{% url 'music:detail' track.slug as share_url %}
+{% include "includes/share.html" with url=share_url title=track.title %}
         </div>
         <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border border-white/[0.07]">
             <div class="flex items-center gap-3">

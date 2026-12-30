@@ -1,35 +1,4 @@
-// Blog Like, Share, and Comments (localStorage demo; connect to Django API later)
-document.addEventListener('DOMContentLoaded', () => {
-    const readStore = (k, fallback) => {
-        try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; } catch { return fallback; }
-    };
-    const writeStore = (k, v) => {
-        try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-    };
-
-    // Like buttons (on blog cards & blog detail)
-    const likedMap = readStore('konar_liked_posts', {});
-    document.querySelectorAll('[data-like-btn]').forEach(btn => {
-        const id = btn.dataset.postId || location.pathname;
-        const baseCount = Number(btn.dataset.count || 0);
-        const countEl = btn.querySelector('[data-like-count]');
-        const render = () => {
-            const liked = Boolean(likedMap[id]);
-            btn.classList.toggle('is-liked', liked);
-            btn.setAttribute('aria-pressed', String(liked));
-            if (countEl) countEl.textContent = (baseCount + (liked ? 1 : 0)).toLocaleString('fa');
-        };
-        render();
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            likedMap[id] = !likedMap[id];
-            writeStore('konar_liked_posts', likedMap);
-            render();
-            window.showToast(likedMap[id] ? 'مقاله پسندیده شد' : 'پسندیدن لغو شد');
-        });
-    });
-
+// Blog likes are handled by actions.js through the Django AJAX endpoint.
     // Share buttons (popover menu on detail, direct copy/share on cards)
     document.querySelectorAll('[data-share-btn]').forEach(btn => {
         btn.addEventListener('click', async (e) => {

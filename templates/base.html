@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %} {% endblock %}</title>
     {% include "includes/head_references.html" %}
+    {% block meta %}{% endblock %}
 </head>
 <body class="selection:bg-violet selection:text-white">
     <div class="film-grain"></div>
@@ -28,20 +29,7 @@
             <h3 class="font-bold text-sm text-white">صف پخش</h3>
             <button id="closeQueueBtn" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
         </div>
-        <div class="space-y-3 overflow-y-auto flex-1 text-xs">
-            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="طنین شبانه" data-artist="آرش سپهری">
-                <img src="assets/images/cover-01.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">طنین شبانه</div><div class="text-zinc-400">آرش سپهری</div></div>
-                <span class="font-mono text-[10px] text-cyan">3:44</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="سکوت نئون" data-artist="نیلا راد">
-                <img src="assets/images/cover-02.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">سکوت نئون</div><div class="text-zinc-400">نیلا راد</div></div>
-                <span class="font-mono text-[10px] text-zinc-400">4:12</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-between cursor-pointer hover:border-violet/40 transition" data-play-track data-title="فرکانس خاکستری" data-artist="سروش کاویانی">
-                <img src="assets/images/cover-03.svg" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0"><div class="flex-1 mx-3"><div class="font-bold text-white">فرکانس خاکستری</div><div class="text-zinc-400">سروش کاویانی</div></div>
-                <span class="font-mono text-[10px] text-zinc-400">3:28</span>
-            </div>
-        </div>
+        <div id="queueList" class="space-y-3 overflow-y-auto flex-1 text-xs"></div>
     </aside>
 
     <!-- Persistent Glass Player Dock -->

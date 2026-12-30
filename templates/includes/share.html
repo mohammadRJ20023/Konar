@@ -1,0 +1,13 @@
+{% load social_share %}
+<div class="relative inline-block" data-share>
+    <button type="button" data-share-toggle data-url="{{ url }}" data-title="{{ title }}" aria-expanded="false" aria-label="اشتراک‌گذاری {{ title }}"
+            class="inline-flex items-center gap-2 rounded-xl bg-white/[0.05] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-violet transition {% if compact %}px-3 py-1.5 text-xs{% else %}px-5 py-3 text-sm{% endif %}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        {% if not compact %}<span>اشتراک‌گذاری</span>{% endif %}
+    </button>
+    <div data-share-panel class="hidden absolute left-0 bottom-full mb-2 w-44 glass-panel rounded-2xl p-2 border border-white/[0.12] shadow-2xl z-40 text-xs text-right">
+        {% post_to_telegram title url "تلگرام" "block px-3 py-2 rounded-xl text-zinc-200 hover:bg-white/[0.08]" %}
+        {% post_to_whatsapp url "واتساپ" "block px-3 py-2 rounded-xl text-zinc-200 hover:bg-white/[0.08]" %}
+        <button type="button" data-share-link="{{ url }}" class="block w-full text-right px-3 py-2 rounded-xl text-zinc-200 hover:bg-white/[0.08]">کپی لینک</button>
+    </div>
+</div>

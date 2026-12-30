@@ -29,8 +29,8 @@
                 <img src="{{ track.cover.url }}" alt="{{ track.title }}" class="w-11 h-11 rounded-lg object-cover shrink-0">{{ track.title }} </a></td>
                 <td class="p-4 text-zinc-300">{{ track.artist.name }} </td>
                 <td class="p-4 text-zinc-400"> {{ track.album.title }}</td>
-                <td class="p-4 font-mono text-zinc-400">{{ track.display_duration }}</td><td class="p-4">
-                <button class="w-9 h-9 rounded-full bg-violet/20 text-violet hover:bg-violet hover:text-white transition"   data-src="{{ track.audio_file.url }}" data-play-track data-title="{{ track.title }} " data-artist="{{ track.artist.name }}">&#9654;</button></td><td class="p-4">
+                <td class="p-4 font-mono text-zinc-400">{{ track.duration_display }}</td><td class="p-4">
+                <button class="w-9 h-9 rounded-full bg-violet/20 text-violet hover:bg-violet hover:text-white transition"   data-src="{{ track.audio_file.url }}" data-play-track data-title="{{ track.title }}" data-artist="{{ track.artist.name }}" data-cover="{{ track.cover.url }}">&#9654;</button></td><td class="p-4">
                 <button type="button" class="w-9 h-9 rounded-full border border-white/10 text-zinc-300 hover:text-white hover:border-violet transition" data-download="{{ track.audio_file.url }}" data-title="{{ track.title }}" aria-label="دانلود {{ track.title }} " title="دانلود"><svg class="inline-block align-middle" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button></td></tr>
             {% endfor %}   
 </tbody>

@@ -1,0 +1,7 @@
+<meta property="og:site_name" content="کنار">
+<meta property="og:type" content="{{ type|default:'website' }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description|truncatechars:150 }}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+{% if image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ image.url }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
