@@ -14,9 +14,13 @@
     <aside class="lg:col-span-3 glass-panel rounded-3xl p-5 h-fit">
 
         <div class="flex items-center gap-3 pb-5 border-b border-white/[0.07]">
-            <img src="{% static 'images/avatar-01.svg' %}"
+            {% if request.user.profile.avatar %}
+            <img src="{{ request.user.profile.avatar.url  }}"
                  class="w-12 h-12 rounded-full" alt="">
-
+            {% else %}
+                <img src="{% static 'images/profile.png' %}"
+                 class="w-12 h-12 rounded-full" alt="">
+            {% endif %}
             <div>
                 <h3 class="text-white font-bold">
                     {{ request.user.get_full_name|default:request.user.username }}

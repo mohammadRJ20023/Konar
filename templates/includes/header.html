@@ -17,23 +17,118 @@
             </a>
 
             <div class="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.05] rounded-xl p-1">
-                <a href="index.html" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-white bg-white/[0.08]">خانه</a>
-                <a href="{% url 'music:list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">آهنگ‌ها</a>
-                <a href="{% url 'music:album_list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">آلبوم‌ها</a>
-                <a href="{% url 'music:artist_list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">هنرمندان</a>
-                <a href="{% url 'blog:list' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">مجله کنار</a>
-                <a href="{% url 'analytics:pannel' %}" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/[0.04]">پنل کاربری</a>
+
+                
+                <a href="{% url 'core:home' %}"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                {% if request.resolver_match.view_name == 'core:home' %}
+                    text-white bg-white/[0.08]
+                {% else %}
+                    text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                {% endif %}">
+                    خانه
+                </a>
+
+                <!-- آهنگ‌ها -->
+                <a href="{% url 'music:list' %}"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                {% if request.resolver_match.view_name == 'music:list' or request.resolver_match.view_name == 'music:detail' %}
+                    text-white bg-white/[0.08]
+                {% else %}
+                    text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                {% endif %}">
+                    آهنگ‌ها
+                </a>
+
+                <!-- آلبوم‌ها -->
+                <a href="{% url 'music:album_list' %}"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                {% if request.resolver_match.view_name == 'music:album_list' or request.resolver_match.view_name == 'music:album_detail' %}
+                    text-white bg-white/[0.08]
+                {% else %}
+                    text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                {% endif %}">
+                    آلبوم‌ها
+                </a>
+
+                <!-- هنرمندان -->
+                <a href="{% url 'music:artist_list' %}"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                {% if request.resolver_match.view_name == 'music:artist_list' or request.resolver_match.view_name == 'music:artist' or request.resolver_match.view_name == 'music:artist_tracks' or request.resolver_match.view_name == 'music:artist_albums' %}
+                    text-white bg-white/[0.08]
+                {% else %}
+                    text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                {% endif %}">
+                    هنرمندان
+                </a>
+
+                <!-- مجله کنار -->
+                <a href="{% url 'blog:list' %}"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                {% if request.resolver_match.view_name == 'blog:list' or request.resolver_match.view_name == 'blog:detail' %}
+                    text-white bg-white/[0.08]
+                {% else %}
+                    text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                {% endif %}">
+                    مجله کنار
+                </a>
+
+                {% if request.user.is_authenticated %}
+                    <!-- پنل کاربری -->
+                    {% if request.user.is_staff %}
+                    <a href="{% url 'analytics:pannel' %}"
+                    class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                    {% if request.resolver_match.view_name == 'analytics:pannel' %}
+                        text-white bg-white/[0.08]
+                    {% else %}
+                        text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                    {% endif %}">
+                        پنل کاربری
+                    </a>
+                    {% else %}
+                        <a href="{% url 'accounts:user_dashboard' %}"
+                    class="px-4 py-1.5 rounded-lg text-sm font-medium transition
+                    {% if request.resolver_match.view_name == 'accounts:user_dashboard' %}
+                        text-white bg-white/[0.08]
+                    {% else %}
+                        text-zinc-400 hover:text-white hover:bg-white/[0.04]
+                    {% endif %}">
+                        پنل کاربری
+                    </a>
+                    {% endif %}
+                {%endif %}
+
             </div>
 
             <div class="flex items-center gap-2.5">
-                {% if request.user_is_authenticated %}
-                    <a href="{% url 'core:home' %}" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
-                    <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white">ک</div>
-                    <span class="hidden md:inline text-xs font-medium text-zinc-200">{{ user.full_name}}</span>
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'accounts:user_dashboard' %}"
+                class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
+
+                    <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white shrink-0">
+
+                        {% if request.user.profile.avatar %}
+                            
+                            <img src="{{ request.user.profile.avatar.url }}"
+                                alt="تصویر پروفایل"
+                                class="w-full h-full object-cover">
+                        {% else %}
+                                <img src="{% static 'images/profile.png' %}"
+                                alt="تصویر پروفایل"
+                                class="w-full h-full object-cover">
+
+                        {% endif %}
+
+                    </div>
+
+                    <span class="hidden md:inline text-xs font-medium text-zinc-200">
+                        {{ request.user.username }}
+                    </span>
+
                 </a>
                 {% else %}
                 <a href="{% url 'accounts:login' %}" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] transition">
-                    <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white">ک</div>
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet to-cyan flex items-center justify-center text-[11px] font-bold text-white">ورود</div>
                     <span class="hidden md:inline text-xs font-medium text-zinc-200">ورود</span>
                 </a>
                 {% endif %}

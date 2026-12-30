@@ -78,9 +78,12 @@
                 </span>
                 <span class="font-mono text-[10px] text-violet/90 bg-violet/10 border border-violet/20 px-2 py-0.5 rounded-full">TRACKS</span>
             </div>
-            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{stat.tracks }}">{{stat.tracks }}</dd>
+            <dd class="relative z-10 text-3xl sm:text-4xl font-black text-white tracking-tight" data-count="{{stats.tracks }}">{{ stats.tracks }}</dd>
             <dt class="relative z-10 text-sm text-zinc-400 mt-1.5 mb-4">آهنگ فعال</dt>
-            <div class="relative z-10 stat-bar"><span class="bar-w-84"></span></div>
+            <div class="relative z-10 stat-bar"><span class="bar-w-84">
+
+            </span>
+        </div>
         </div>
 
         <div class="stat-cyan-2 stat-card rounded-3xl p-6">
@@ -186,6 +189,6 @@
     {% endfor %}
     </div>
 </section>
-<
+
 </main>
 {% endblock %}
